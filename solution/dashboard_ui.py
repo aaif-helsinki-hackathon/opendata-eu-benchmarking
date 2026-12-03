@@ -6,6 +6,9 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Open Data Intelligence | GAIK Cross-Sector Benchmarking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
   :root {
@@ -27,10 +30,13 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   body {
     margin: 0;
     background: var(--bg);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Plus Jakarta Sans", "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
     color: var(--ink);
     line-height: 1.5;
     overflow-x: hidden;
+  }
+  button, input, select, textarea {
+    font-family: "Plus Jakarta Sans", "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
   }
   .shell {
     display: grid;
@@ -306,7 +312,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     color: #e2e8f0;
     padding: 12px 14px;
     border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
     font-size: 11.5px;
     overflow-x: auto;
     white-space: pre-wrap;
@@ -589,6 +595,9 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 </div>
 
 <script>
+  if (window.Chart) {
+    Chart.defaults.font.family = '"Plus Jakarta Sans", "DejaVu Sans", "Liberation Sans", Arial, sans-serif';
+  }
   const ALL_COUNTRIES = ["FIN", "SWE", "EST", "DEU", "NLD", "FRA"];
   const COLORS = {
     FIN: "#1d6f70", SWE: "#2b6cb0", EST: "#15803d",
