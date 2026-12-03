@@ -8,12 +8,22 @@ Cross-sector EU benchmarking pipeline combining 7 EU policy sectors — **Demogr
   - `DataExtractor` with `source_tracing` for structured extraction and verbatim evidence quotes from TED procurement notices, paired with a human-in-the-loop review gate for low-confidence mappings.
   - `TabularAgent` backed by DuckDB and `sqlglot`-validated read-only SQL for cross-sector benchmarking queries.
   - `FieldsToDocx` (plus Markdown export) for generating structured executive briefs.
-- **Setup:**
-  1. Use the shared GAIK virtual environment at `/mnt/even-more-data/gaik-toolkit/.venv`:
+- **Setup (Linux / Windows):**
+  1. **Linux (shared GAIK venv):**
      ```bash
      source /mnt/even-more-data/gaik-toolkit/.venv/bin/activate
      ```
-  2. Configure LLM credentials in environment variables (for example `OPENAI_API_KEY` or CSC Aitta / LUMI endpoint settings) as expected by `get_llm_config`. Do not commit secrets.
+  2. **Windows (standalone):**
+     ```powershell
+     git clone https://github.com/aaif-helsinki-hackathon/opendata-eu-benchmarking.git
+     cd opendata-eu-benchmarking
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     pip install -r requirements.txt
+     copy .env.example .env   # then add OPENAI_API_KEY / AITTA_API_KEY
+     python solution\dashboard.py
+     ```
+  3. Configure LLM credentials in `.env` (`OPENAI_API_KEY` or `AITTA_API_KEY`). Do not commit secrets.
 - **Run:**
   ```bash
   /mnt/even-more-data/gaik-toolkit/.venv/bin/python solution/run_pipeline.py
@@ -40,3 +50,4 @@ Cross-sector EU benchmarking pipeline combining 7 EU policy sectors — **Demogr
 - **Context and sample inputs:** [`context-data/`](context-data/) (`reference-data/`, `sample-inputs/`, `templates/`)
 - **Sample outputs:** [`sample-outputs/`](sample-outputs/)
 - **Optional demo notes:** [docs/DEMONSTRATION_OPTIONAL.md](docs/DEMONSTRATION_OPTIONAL.md)
+- **Provenance & Open Data AI Reference:** Open Knowledge Foundation (2026), *Available data != Accessible data: 6 steps to a data provenance framework for AI agents* ([TTWW-AI.pdf](https://mcp.okfn.org/TTWW-AI.pdf)) — aligns directly with our `sqlglot`-validated SQL provenance, Data-Trust Score, and `evidence_quote` source tracing.

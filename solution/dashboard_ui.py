@@ -429,7 +429,10 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         <h2 class="section-title">Country Spread &amp; Gap vs. Mean</h2>
         <p id="deltaSubtitle" class="section-sub">Deviation from selected-country mean in the chosen year</p>
         <div class="chartbox"><canvas id="countryDeltaChart"></canvas></div>
-        <div id="deltaCallout" class="status-line" style="margin-top:10px; padding:8px 10px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; font-size:12px;"></div>
+        <div id="deltaCalloutBox" style="margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div id="deltaCallout" style="font-size:12px; color:var(--ink); flex:1; min-width:220px;"></div>
+          <button id="explainGapBtn" class="btn-ghost" type="button" style="white-space:nowrap;">Explain Gap with AI &rarr;</button>
+        </div>
       </section>
       <section class="card">
         <h2 class="section-title">Country Snapshot (Selected Year)</h2>
@@ -621,13 +624,24 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       wgi_political_stability: "Political Stability (WGI)",
     };
     if (map[col]) return map[col];
-    return String(col)
-      .replace(/_pct_gdp$/, " (% GDP)")
+    let s = String(col);
+    const yrMatch = s.match(/_(20\d\d)$/);
+    const yrSuffix = yrMatch ? ` (${yrMatch[1]})` : "";
+    if (yrMatch) s = s.slice(0, -5);
+    if (s.startsWith("change_") && s.endsWith("_points")) {
+      s = s.replace(/^change_/, "").replace(/_points$/, "") + " Change (pp)";
+    }
+    return s
+      .replace(/^pop_65_plus_pct$/, "Share Aged 65+ (%)")
+      .replace(/pop_65_plus_pct/g, "Share Aged 65+ (%)")
+      .replace(/_pct_gdp$/, " (% of GDP)")
       .replace(/_pct$/, " (%)")
       .replace(/_eur$/, " (€)")
-      .replace(/_count$/, " (count)")
+      .replace(/_count$/, " (notices)")
       .replace(/_/g, " ")
-      .replace(/\b\w/g, c => c.toUpperCase());
+      .replace(/\b\w/g, c => c.toUpperCase())
+      .replace(/\bPct\b/g, "%")
+      .replace(/\bPp\b/g, "pp") + yrSuffix;
   }
 
   let explorerData = { macro: [], notices: [] };
@@ -872,6 +886,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     });
 
     const callout = document.getElementById("deltaCallout");
+    const explainBtn = document.getElementById("explainGapBtn");
     if (yrRows.length >= 2) {
       const hi = yrRows[0];
       const lo = yrRows[yrRows.length - 1];
@@ -881,6 +896,14 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         ? " Notable gaps (*): " + outliers.map(r => `${r.country_name} (${fmtDelta(r[metric] - meanVal, meta)})`).join(", ") + "."
         : "";
       callout.textContent = `* ${yr} spread: ${fmtMetric(spread, meta)} between ${hi.country_name} (${fmtMetric(hi[metric], meta)}) and ${lo.country_name} (${fmtMetric(lo[metric], meta)}).${outlierText}`;
+      explainBtn.onclick = () => {
+        const focus = outliers.length ? outliers[0] : lo;
+        const gap = fmtDelta(focus[metric] - meanVal, meta);
+        const q = `Why is ${focus.country_name} (${fmtMetric(focus[metric], meta)}, ${gap} vs mean) so different from ${hi.country_name} (${fmtMetric(hi[metric], meta)}) in ${meta.label} in ${yr}, when compared with GDP per capita, population, and governance scores?`;
+        document.getElementById("questionInput").value = q;
+        document.getElementById("ask").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("askForm").dispatchEvent(new Event("submit"));
+      };
     } else {
       callout.textContent = "";
     }
@@ -1032,8 +1055,8 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         }];
       } else if (mode === "grouped") {
         const topCols = numCols.slice(0, 3);
-        const prettyList = topCols.map(prettyColName).join(" | ");
-        document.getElementById("vizSubtitle").textContent = `Relative scale (0-100% of peak per metric): ${prettyList} — hover bars for actual values`;
+        const prettyList = topCols.map(prettyColName).join(" vs. ");
+        document.getElementById("vizSubtitle").textContent = `Business view: each bar is scaled 0–100% of the highest country so different units (${prettyList}) fit on one chart. Hover any bar for the exact number.`;
         datasets = topCols.map((col, idx) => {
           const rawVals = rows.map(r => Number(r[col] || 0));
           const maxVal = Math.max(...rawVals.map(v => Math.abs(v)), 1);
@@ -1083,7 +1106,15 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
               }
             }
           },
-          scales: { y: { beginAtZero: mode !== "raw" } }
+          scales: {
+            y: {
+              beginAtZero: mode !== "raw",
+              title: {
+                display: true,
+                text: mode === "grouped" ? "% of Peak Country (0–100%)" : (mode === "delta" ? "Gap vs. Mean" : prettyMetric)
+              }
+            }
+          }
         }
       });
     };
