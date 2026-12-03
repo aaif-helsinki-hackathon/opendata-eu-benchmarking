@@ -511,16 +511,30 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
                 <span id="vizSubtitle" style="font-size:11px; color:var(--muted);">Values &amp; spread across entities for this question</span>
               </div>
               <div class="viz-controls">
-                <select id="metricSelect" aria-label="Chart Metric"></select>
+                <select id="metricSelect" aria-label="Primary Chart Metric"></select>
+                <select id="metricSelect2" class="hidden" aria-label="Secondary Chart Metric"></select>
                 <select id="vizModeSelect" aria-label="Visualization Mode">
                   <option value="delta">Difference vs. Mean</option>
                   <option value="grouped">Multi-Metric Comparison</option>
                   <option value="raw">Absolute Values</option>
+                  <option value="dual">Side-by-Side Dual View (Showcase)</option>
                 </select>
                 <button id="replayAnimBtn" class="btn-ghost" type="button">Replay Animation</button>
               </div>
             </div>
-            <div class="chartbox" style="height:280px;"><canvas id="resultChart"></canvas></div>
+            <div id="singleChartWrap" class="chartbox" style="height:280px;"><canvas id="resultChart"></canvas></div>
+            <div id="dualChartWrap" class="hidden" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px;">
+              <div style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px;">
+                <div id="dualTitle1" style="font-size:13px; font-weight:800; color:var(--navy);"></div>
+                <div id="dualSub1" style="font-size:11px; color:var(--muted); margin-bottom:8px;"></div>
+                <div class="chartbox" style="height:240px;"><canvas id="resultChartDual1"></canvas></div>
+              </div>
+              <div style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px;">
+                <div id="dualTitle2" style="font-size:13px; font-weight:800; color:var(--navy);"></div>
+                <div id="dualSub2" style="font-size:11px; color:var(--muted); margin-bottom:8px;"></div>
+                <div class="chartbox" style="height:240px;"><canvas id="resultChartDual2"></canvas></div>
+              </div>
+            </div>
           </div>
 
           <div class="tabs">
@@ -659,6 +673,8 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   let mixChart = null;
   let deltaChart = null;
   let resultChart = null;
+  let resultChartDual1 = null;
+  let resultChartDual2 = null;
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -1015,7 +1031,10 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   function drawResultChart(columns, rows) {
     const chartCard = document.getElementById("chartCard");
     const metricSelect = document.getElementById("metricSelect");
+    const metricSelect2 = document.getElementById("metricSelect2");
     const modeSelect = document.getElementById("vizModeSelect");
+    const singleWrap = document.getElementById("singleChartWrap");
+    const dualWrap = document.getElementById("dualChartWrap");
     if (!columns.length || !rows.length) {
       chartCard.classList.add("hidden");
       return;
@@ -1028,31 +1047,84 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       return;
     }
 
-    const labelCol = columns.find(c => ["country_name", "country_code", "region_group", "unified_category"].includes(c))
-      || columns.find(c => !numCols.includes(c));
+    const preferredLabelCols = ["country_name", "country_code", "region_group", "unified_category"];
+    const labelCol = columns.find(c => preferredLabelCols.includes(c))
+      || (rows.length > 1 ? columns.find(c => !numCols.includes(c)) : null);
 
     if (rows.length === 1 && numCols.length >= 2 && modeSelect.value === "delta") {
       modeSelect.value = "grouped";
     }
 
     metricSelect.innerHTML = "";
-    numCols.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = prettyColName(c);
-      metricSelect.appendChild(opt);
+    metricSelect2.innerHTML = "";
+    numCols.forEach((c, idx) => {
+      const opt1 = document.createElement("option");
+      opt1.value = c;
+      opt1.textContent = prettyColName(c);
+      metricSelect.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = c;
+      opt2.textContent = prettyColName(c);
+      if (idx === (numCols.length > 1 ? 1 : 0)) opt2.selected = true;
+      metricSelect2.appendChild(opt2);
     });
     chartCard.classList.remove("hidden");
 
     const renderNow = () => {
       const metric = metricSelect.value;
+      const metric2 = metricSelect2.value || metric;
       const prettyMetric = prettyColName(metric);
+      const prettyMetric2 = prettyColName(metric2);
       const mode = modeSelect.value;
       const labels = rows.map((r, i) => {
         if (!labelCol) return rows.length === 1 ? "Comparison" : `Row ${i + 1}`;
         return r.year ? `${r[labelCol]} (${r.year})` : String(r[labelCol] ?? "");
       });
       const palette = ["#1d6f70", "#2b6cb0", "#d97706", "#7c3aed", "#15803d"];
+
+      if (mode === "dual") {
+        singleWrap.classList.add("hidden");
+        dualWrap.classList.remove("hidden");
+        metricSelect2.classList.remove("hidden");
+        document.getElementById("vizSubtitle").textContent =
+          `Side-by-side showcase view: ${prettyMetric} vs. ${prettyMetric2} in their exact units`;
+
+        const buildDualPanel = (col, pretty, titleId, subId, canvasId, color, prevChart) => {
+          const vals = rows.map(r => Number(r[col] || 0));
+          const maxIdx = vals.indexOf(Math.max(...vals));
+          const minIdx = vals.indexOf(Math.min(...vals));
+          document.getElementById(titleId).textContent = pretty;
+          document.getElementById(subId).textContent =
+            rows.length > 1
+              ? `Peak: ${labels[maxIdx]} (${vals[maxIdx].toLocaleString()}) · Low: ${labels[minIdx]} (${vals[minIdx].toLocaleString()})`
+              : `Value: ${vals[0].toLocaleString()}`;
+          if (prevChart) prevChart.destroy();
+          return new Chart(document.getElementById(canvasId), {
+            type: "bar",
+            data: {
+              labels,
+              datasets: [{ label: pretty, data: vals, backgroundColor: color, borderRadius: 6 }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: { duration: 1100, easing: "easeOutQuart" },
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } }
+            }
+          });
+        };
+
+        resultChartDual1 = buildDualPanel(metric, prettyMetric, "dualTitle1", "dualSub1", "resultChartDual1", "rgba(29, 111, 112, 0.85)", resultChartDual1);
+        resultChartDual2 = buildDualPanel(metric2, prettyMetric2, "dualTitle2", "dualSub2", "resultChartDual2", "rgba(43, 108, 176, 0.85)", resultChartDual2);
+        return;
+      }
+
+      singleWrap.classList.remove("hidden");
+      dualWrap.classList.add("hidden");
+      metricSelect2.classList.add("hidden");
+
       let datasets = [];
 
       if (mode === "delta") {
@@ -1134,6 +1206,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     };
 
     metricSelect.onchange = renderNow;
+    metricSelect2.onchange = renderNow;
     modeSelect.onchange = renderNow;
     document.getElementById("replayAnimBtn").onclick = renderNow;
     renderNow();
