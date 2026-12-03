@@ -13,6 +13,7 @@ Serves:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from typing import Any
 
@@ -202,6 +203,50 @@ async def serve_demo_gif(_request: Request) -> FileResponse | JSONResponse:
     return FileResponse(path=gif_path, media_type="image/gif")
 
 
+async def get_explorer_data(_request: Request) -> JSONResponse:
+    """Return full 2015-2024 macro indicators and AI-enriched TED notices for interactive filtering."""
+    macro_rows: list[dict[str, Any]] = []
+    if bm.MACRO_CSV.exists():
+        with bm.MACRO_CSV.open("r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                parsed: dict[str, Any] = {}
+                for k, v in row.items():
+                    if k in {"country_code", "country_name", "source_datasets"}:
+                        parsed[k] = v
+                    elif k == "year":
+                        parsed[k] = int(v) if v else None
+                    elif v == "" or v is None:
+                        parsed[k] = None
+                    else:
+                        try:
+                            parsed[k] = float(v)
+                        except ValueError:
+                            parsed[k] = v
+                macro_rows.append(parsed)
+
+    notice_rows: list[dict[str, Any]] = []
+    if bm.ENRICHED_CSV.exists():
+        with bm.ENRICHED_CSV.open("r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                notice_rows.append(
+                    {
+                        "notice_id": row.get("notice_id", ""),
+                        "country_code": row.get("country_code", ""),
+                        "publication_date": row.get("publication_date", ""),
+                        "english_title": row.get("english_title", ""),
+                        "unified_category": row.get("unified_category", ""),
+                        "buyer_type": row.get("buyer_type", ""),
+                        "green_or_digital_signal": row.get("green_or_digital_signal", "None"),
+                        "confidence": float(row["confidence"]) if row.get("confidence") else 0.0,
+                        "evidence_quote": row.get("evidence_quote", ""),
+                        "needs_human_review": str(row.get("needs_human_review", "")).lower() == "true",
+                        "source_url": row.get("source_url", ""),
+                    }
+                )
+
+    return JSONResponse({"macro": macro_rows, "notices": notice_rows})
+
+
 DASHBOARD_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -237,7 +282,97 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      overflow-x: hidden;
     }
+    .container > *, .card, .grid-2 > *, .meta-grid > *, .summary-card, .result-header {
+      min-width: 0;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .summary-body table, .md-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.84rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .summary-body th, .summary-body td, .md-table th, .md-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .summary-body th, .md-table th {
+      background: #edf3f8;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .summary-body p { margin: 0 0 8px 0; }
+    .summary-body p:last-child { margin-bottom: 0; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .explorer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .country-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .badge-review {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: 1fr; } }
     .header {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #ffffff;
@@ -623,6 +758,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </header>
 
   <main class="container">
+    <div class="nav-tabs">
+      <button id="navQaBtn" class="nav-tab active" type="button">Live Q&amp;A &amp; Top 5 Insights</button>
+      <button id="navExplorerBtn" class="nav-tab" type="button">Interactive Data Explorer (2015-2024)</button>
+    </div>
+
+    <div id="qaView" style="display:grid; gap:20px; min-width:0;">
     <section class="card">
       <div class="card-title">
         <span>Top 5 Insights &amp; Showcase</span>
@@ -735,6 +876,84 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </div>
       </div>
     </section>
+    </div>
+
+    <div id="explorerView" class="hidden" style="display:grid; gap:20px; min-width:0;">
+      <section class="card">
+        <div class="card-title">
+          <span>Interactive 7-Sector EU Explorer (2015-2024)</span>
+        </div>
+        <div class="explorer-controls">
+          <select id="expMetricSelect" class="provider-select" aria-label="Explorer Metric">
+            <option value="gov_exp_per_capita_eur">Gov. Expenditure per Capita (EUR)</option>
+            <option value="gov_health_exp_per_capita_eur">Health Spend per Capita (EUR)</option>
+            <option value="pop_65_plus_pct">Population Aged 65+ (%)</option>
+            <option value="ted_healthcare_notices_per_100k_65plus">Healthcare TED Notices / 100k 65+</option>
+            <option value="ted_notices_per_million">Total TED Notices / Million</option>
+            <option value="gdp_per_capita_eur">GDP per Capita (EUR)</option>
+            <option value="unemployment_rate_pct">Unemployment Rate (%)</option>
+            <option value="poverty_risk_pct">Poverty / Social Exclusion Risk (%)</option>
+            <option value="renewable_energy_pct">Renewable Energy Share (%)</option>
+            <option value="rd_exp_pct_gdp">R&amp;D Expenditure (% GDP)</option>
+            <option value="wgi_gov_effectiveness">WGI Government Effectiveness</option>
+            <option value="wgi_political_stability">WGI Political Stability</option>
+          </select>
+          <select id="expYearSelect" class="provider-select" aria-label="KPI Year">
+            <option value="2024" selected>KPI Year: 2024</option>
+            <option value="2023">KPI Year: 2023</option>
+            <option value="2022">KPI Year: 2022</option>
+            <option value="2021">KPI Year: 2021</option>
+            <option value="2020">KPI Year: 2020</option>
+            <option value="2015">KPI Year: 2015</option>
+          </select>
+          <div id="expCountries" class="country-chips"></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Top Country (Selected Year)</div>
+            <div id="kpiTopVal" class="kpi-val">-</div>
+            <div id="kpiTopSub" class="kpi-sub">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Selected Countries Mean</div>
+            <div id="kpiAvgVal" class="kpi-val">-</div>
+            <div id="kpiAvgSub" class="kpi-sub">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">2015 to 2024 Trend (Mean)</div>
+            <div id="kpiTrendVal" class="kpi-val">-</div>
+            <div id="kpiTrendSub" class="kpi-sub">10-year change</div>
+          </div>
+        </div>
+        <div class="chart-wrap" style="height:300px;">
+          <canvas id="explorerChart"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>AI-Enriched TED Procurement Notices (90 Notices &amp; Human Review Queue)</span>
+        </div>
+        <div class="explorer-controls">
+          <select id="noticeCountryFilter" class="provider-select">
+            <option value="ALL">All Countries</option>
+            <option value="FIN">FIN</option>
+            <option value="SWE">SWE</option>
+            <option value="EST">EST</option>
+            <option value="DEU">DEU</option>
+            <option value="NLD">NLD</option>
+            <option value="FRA">FRA</option>
+          </select>
+          <select id="noticeCatFilter" class="provider-select">
+            <option value="ALL">All Categories</option>
+          </select>
+          <label class="chip-label">
+            <input type="checkbox" id="noticeReviewOnly" /> Flagged for Human Review Only
+          </label>
+        </div>
+        <div id="noticesTableWrap" class="table-wrap"></div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -818,6 +1037,70 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function formatInlineMd(escaped) {
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function renderMarkdown(md) {
+      const text = String(md || "").trim();
+      if (!text) return "";
+      const lines = text.split(/\r?\n/);
+      const out = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        if (line.trim().startsWith("|") && i + 1 < lines.length && lines[i + 1].trim().startsWith("|") && lines[i + 1].includes("---")) {
+          const parseRow = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => formatInlineMd(escapeHtml(c.trim())));
+          const headers = parseRow(line);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim().startsWith("|")) {
+            bodyRows.push(parseRow(lines[i]));
+            i++;
+          }
+          out.push(
+            "<table class='md-table'><thead><tr>" +
+            headers.map(h => `<th>${h}</th>`).join("") +
+            "</tr></thead><tbody>" +
+            bodyRows.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join("") +
+            "</tbody></table>"
+          );
+          continue;
+        }
+        if (line.trim() === "") {
+          i++;
+          continue;
+        }
+        if (/^[-*]\s+/.test(line.trim())) {
+          const items = [];
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            items.push(formatInlineMd(escapeHtml(lines[i].trim().replace(/^[-*]\s+/, ""))));
+            i++;
+          }
+          out.push("<ul>" + items.map(it => `<li>${it}</li>`).join("") + "</ul>");
+          continue;
+        }
+        if (/^\d+\.\s+/.test(line.trim())) {
+          const items = [];
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            items.push(formatInlineMd(escapeHtml(lines[i].trim().replace(/^\d+\.\s+/, ""))));
+            i++;
+          }
+          out.push("<ol>" + items.map(it => `<li>${it}</li>`).join("") + "</ol>");
+          continue;
+        }
+        const para = [];
+        while (i < lines.length && lines[i].trim() !== "" && !lines[i].trim().startsWith("|") && !/^[-*]\s+/.test(lines[i].trim()) && !/^\d+\.\s+/.test(lines[i].trim())) {
+          para.push(formatInlineMd(escapeHtml(lines[i])));
+          i++;
+        }
+        out.push("<p>" + para.join("<br/>") + "</p>");
+      }
+      return out.join("");
     }
 
     function updateReviewBanner(item) {
@@ -945,8 +1228,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
       updateReviewBanner(item);
 
-      document.getElementById("summaryEn").textContent = item.answer || "No answer returned.";
-      document.getElementById("summaryFi").textContent = item.answer_fi || "Ei suomenkielistä tiivistelmää.";
+      document.getElementById("summaryEn").innerHTML = renderMarkdown(item.answer || "No answer returned.");
+      document.getElementById("summaryFi").innerHTML = renderMarkdown(item.answer_fi || "Ei suomenkielistä tiivistelmää.");
 
       renderChart(item.columns || [], item.rows || []);
       renderTable(item.columns || [], item.rows || []);
@@ -1024,6 +1307,164 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     });
 
     loadInsights();
+
+    // --- Interactive Data Explorer ---
+    const navQaBtn = document.getElementById("navQaBtn");
+    const navExplorerBtn = document.getElementById("navExplorerBtn");
+    const qaView = document.getElementById("qaView");
+    const explorerView = document.getElementById("explorerView");
+    let explorerData = null;
+    let explorerChart = null;
+    const ALL_COUNTRIES = ["FIN", "SWE", "EST", "DEU", "NLD", "FRA"];
+    const COUNTRY_COLORS = {
+      FIN: "#0f3d5e", SWE: "#1d6fa5", EST: "#15803d",
+      DEU: "#b45309", NLD: "#7c3aed", FRA: "#dc2626"
+    };
+
+    navQaBtn.addEventListener("click", () => {
+      navQaBtn.classList.add("active");
+      navExplorerBtn.classList.remove("active");
+      qaView.classList.remove("hidden");
+      explorerView.classList.add("hidden");
+    });
+
+    navExplorerBtn.addEventListener("click", async () => {
+      navExplorerBtn.classList.add("active");
+      navQaBtn.classList.remove("active");
+      explorerView.classList.remove("hidden");
+      qaView.classList.add("hidden");
+      if (!explorerData) {
+        const resp = await fetch("/api/explorer");
+        explorerData = await resp.json();
+        initExplorer();
+      }
+    });
+
+    function initExplorer() {
+      const chipsEl = document.getElementById("expCountries");
+      chipsEl.innerHTML = ALL_COUNTRIES.map(c =>
+        `<label class="chip-label"><input type="checkbox" class="exp-country-cb" value="${c}" checked /> ${c}</label>`
+      ).join("");
+      chipsEl.querySelectorAll("input").forEach(cb => cb.addEventListener("change", updateExplorerChart));
+      document.getElementById("expMetricSelect").addEventListener("change", updateExplorerChart);
+      document.getElementById("expYearSelect").addEventListener("change", updateExplorerChart);
+
+      const cats = [...new Set((explorerData.notices || []).map(n => n.unified_category).filter(Boolean))].sort();
+      const catSel = document.getElementById("noticeCatFilter");
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        catSel.appendChild(opt);
+      });
+      document.getElementById("noticeCountryFilter").addEventListener("change", updateNoticesTable);
+      catSel.addEventListener("change", updateNoticesTable);
+      document.getElementById("noticeReviewOnly").addEventListener("change", updateNoticesTable);
+
+      updateExplorerChart();
+      updateNoticesTable();
+    }
+
+    function updateExplorerChart() {
+      if (!explorerData) return;
+      const metric = document.getElementById("expMetricSelect").value;
+      const kpiYear = Number(document.getElementById("expYearSelect").value);
+      const selected = [...document.querySelectorAll(".exp-country-cb:checked")].map(el => el.value);
+      const macro = explorerData.macro || [];
+      const years = [...new Set(macro.map(r => r.year))].sort((a, b) => a - b);
+
+      const datasets = selected.map(code => ({
+        label: code,
+        data: years.map(yr => {
+          const row = macro.find(r => r.country_code === code && r.year === yr);
+          return row ? row[metric] : null;
+        }),
+        borderColor: COUNTRY_COLORS[code] || "#0f3d5e",
+        backgroundColor: "transparent",
+        borderWidth: 2.5,
+        tension: 0.25,
+        spanGaps: true,
+      }));
+
+      if (explorerChart) explorerChart.destroy();
+      explorerChart = new Chart(document.getElementById("explorerChart").getContext("2d"), {
+        type: "line",
+        data: { labels: years, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "top" } },
+          scales: { y: { beginAtZero: false } }
+        }
+      });
+
+      const yrRows = macro.filter(r => r.year === kpiYear && selected.includes(r.country_code) && r[metric] !== null);
+      if (yrRows.length) {
+        const top = yrRows.reduce((a, b) => (b[metric] > a[metric] ? b : a));
+        const avg = yrRows.reduce((s, r) => s + r[metric], 0) / yrRows.length;
+        document.getElementById("kpiTopVal").textContent = `${top.country_name}: ${Number(top[metric]).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+        document.getElementById("kpiTopSub").textContent = `Year ${kpiYear}`;
+        document.getElementById("kpiAvgVal").textContent = avg.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        document.getElementById("kpiAvgSub").textContent = `${yrRows.length} selected countries (${kpiYear})`;
+      } else {
+        document.getElementById("kpiTopVal").textContent = "N/A";
+        document.getElementById("kpiAvgVal").textContent = "N/A";
+      }
+
+      const r2015 = macro.filter(r => r.year === 2015 && selected.includes(r.country_code) && r[metric] !== null);
+      const r2024 = macro.filter(r => r.year === 2024 && selected.includes(r.country_code) && r[metric] !== null);
+      if (r2015.length && r2024.length) {
+        const m15 = r2015.reduce((s, r) => s + r[metric], 0) / r2015.length;
+        const m24 = r2024.reduce((s, r) => s + r[metric], 0) / r2024.length;
+        const diff = m24 - m15;
+        const pct = m15 !== 0 ? (diff / Math.abs(m15)) * 100 : 0;
+        const sign = diff >= 0 ? "+" : "";
+        document.getElementById("kpiTrendVal").textContent = `${sign}${diff.toFixed(2)} (${sign}${pct.toFixed(1)}%)`;
+        document.getElementById("kpiTrendSub").textContent = `2015 (${m15.toFixed(2)}) -> 2024 (${m24.toFixed(2)})`;
+      } else {
+        document.getElementById("kpiTrendVal").textContent = "N/A";
+        document.getElementById("kpiTrendSub").textContent = "Incomplete 2015-2024 coverage for this metric";
+      }
+    }
+
+    function updateNoticesTable() {
+      if (!explorerData) return;
+      const cFilter = document.getElementById("noticeCountryFilter").value;
+      const catFilter = document.getElementById("noticeCatFilter").value;
+      const reviewOnly = document.getElementById("noticeReviewOnly").checked;
+      const filtered = (explorerData.notices || []).filter(n =>
+        (cFilter === "ALL" || n.country_code === cFilter) &&
+        (catFilter === "ALL" || n.unified_category === catFilter) &&
+        (!reviewOnly || n.needs_human_review)
+      );
+      const wrap = document.getElementById("noticesTableWrap");
+      if (!filtered.length) {
+        wrap.innerHTML = "<p class='status-line'>No notices match these filters.</p>";
+        return;
+      }
+      const rowsHtml = filtered.map(n => {
+        const badge = n.needs_human_review
+          ? "<span class='badge-review badge-warn'>Review</span>"
+          : "<span class='badge-review badge-ok'>Verified</span>";
+        return `<tr>
+          <td>${escapeHtml(n.country_code)}</td>
+          <td><a href="${escapeHtml(n.source_url)}" target="_blank" rel="noopener">${escapeHtml(n.notice_id)}</a></td>
+          <td>${escapeHtml(n.english_title)}</td>
+          <td>${escapeHtml(n.unified_category)}</td>
+          <td>${escapeHtml(n.green_or_digital_signal)}</td>
+          <td>${Number(n.confidence).toFixed(2)}</td>
+          <td><code>${escapeHtml(n.evidence_quote)}</code></td>
+          <td>${badge}</td>
+        </tr>`;
+      }).join("");
+      wrap.innerHTML = `<table>
+        <thead><tr>
+          <th>Country</th><th>Notice ID</th><th>English Title</th><th>Category</th>
+          <th>Signal</th><th>Conf.</th><th>Evidence Quote</th><th>Status</th>
+        </tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
+    }
   </script>
 </body>
 </html>
@@ -1035,6 +1476,7 @@ app = Starlette(
     routes=[
         Route("/", homepage, methods=["GET"]),
         Route("/api/insights", get_insights, methods=["GET"]),
+        Route("/api/explorer", get_explorer_data, methods=["GET"]),
         Route("/api/ask", ask_agent, methods=["POST"]),
         Route("/api/pdf", download_pdf, methods=["GET"]),
         Route("/assets/demo_showcase.gif", serve_demo_gif, methods=["GET"]),
