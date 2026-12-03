@@ -427,8 +427,9 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     <div class="grid compare">
       <section class="card">
         <h2 class="section-title">Country Spread &amp; Gap vs. Mean</h2>
-        <p class="section-sub">Deviation from selected-country mean in the chosen year</p>
+        <p id="deltaSubtitle" class="section-sub">Deviation from selected-country mean in the chosen year</p>
         <div class="chartbox"><canvas id="countryDeltaChart"></canvas></div>
+        <div id="deltaCallout" class="status-line" style="margin-top:10px; padding:8px 10px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; font-size:12px;"></div>
       </section>
       <section class="card">
         <h2 class="section-title">Country Snapshot (Selected Year)</h2>
@@ -568,6 +569,66 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     FIN: "#1d6f70", SWE: "#2b6cb0", EST: "#15803d",
     DEU: "#d97706", NLD: "#7c3aed", FRA: "#dc2626"
   };
+  const METRIC_META = {
+    gov_exp_per_capita_eur: { label: "Gov. Expenditure per Capita", unit: "€", prefix: true, deltaUnit: "€", decimals: 0 },
+    gov_health_exp_per_capita_eur: { label: "Health Spend per Capita", unit: "€", prefix: true, deltaUnit: "€", decimals: 0 },
+    pop_65_plus_pct: { label: "Population Aged 65+", unit: "%", prefix: false, deltaUnit: " pp", decimals: 1 },
+    ted_healthcare_notices_per_100k_65plus: { label: "Healthcare TED Notices / 100k 65+", unit: " notices/100k 65+", prefix: false, deltaUnit: " notices", decimals: 1 },
+    ted_notices_per_million: { label: "Total TED Notices / Million", unit: " notices/M", prefix: false, deltaUnit: " notices/M", decimals: 0 },
+    gdp_per_capita_eur: { label: "GDP per Capita", unit: "€", prefix: true, deltaUnit: "€", decimals: 0 },
+    unemployment_rate_pct: { label: "Unemployment Rate", unit: "%", prefix: false, deltaUnit: " pp", decimals: 1 },
+    poverty_risk_pct: { label: "Poverty / Exclusion Risk", unit: "%", prefix: false, deltaUnit: " pp", decimals: 1 },
+    renewable_energy_pct: { label: "Renewable Energy Share", unit: "%", prefix: false, deltaUnit: " pp", decimals: 1 },
+    rd_exp_pct_gdp: { label: "R&D Expenditure", unit: "% of GDP", prefix: false, deltaUnit: " pp", decimals: 2 },
+    wgi_gov_effectiveness: { label: "WGI Gov. Effectiveness", unit: " (score)", prefix: false, deltaUnit: " pts", decimals: 2 },
+    wgi_political_stability: { label: "WGI Political Stability", unit: " (score)", prefix: false, deltaUnit: " pts", decimals: 2 },
+  };
+
+  function fmtMetric(val, meta) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "N/A";
+    const num = Number(val).toLocaleString(undefined, {
+      minimumFractionDigits: meta.decimals,
+      maximumFractionDigits: meta.decimals,
+    });
+    return meta.prefix ? `${meta.unit}${num}` : `${num}${meta.unit}`;
+  }
+
+  function fmtDelta(diff, meta) {
+    const sign = diff >= 0 ? "+" : "";
+    const num = Number(diff).toLocaleString(undefined, {
+      minimumFractionDigits: meta.decimals,
+      maximumFractionDigits: meta.decimals,
+    });
+    return meta.prefix ? `${sign}${meta.deltaUnit}${num}` : `${sign}${num}${meta.deltaUnit}`;
+  }
+
+  function prettyColName(col) {
+    const map = {
+      gov_exp_per_capita_eur: "Gov. Spend / Capita (€)",
+      gov_health_exp_per_capita_eur: "Health Spend / Capita (€)",
+      gov_exp_health_pct_gdp: "Health Spend (% GDP)",
+      gov_exp_social_pct_gdp: "Social Spend (% GDP)",
+      pop_65_plus_pct: "Population 65+ (%)",
+      ted_notices_per_million: "TED Notices / Million",
+      ted_healthcare_notices_per_million: "Healthcare Notices / Million",
+      ted_healthcare_notices_per_100k_65plus: "Healthcare Notices / 100k 65+",
+      gdp_per_capita_eur: "GDP / Capita (€)",
+      unemployment_rate_pct: "Unemployment (%)",
+      poverty_risk_pct: "Poverty Risk (%)",
+      renewable_energy_pct: "Renewables (%)",
+      rd_exp_pct_gdp: "R&D Spend (% GDP)",
+      wgi_gov_effectiveness: "Gov. Effectiveness (WGI)",
+      wgi_political_stability: "Political Stability (WGI)",
+    };
+    if (map[col]) return map[col];
+    return String(col)
+      .replace(/_pct_gdp$/, " (% GDP)")
+      .replace(/_pct$/, " (%)")
+      .replace(/_eur$/, " (€)")
+      .replace(/_count$/, " (count)")
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, c => c.toUpperCase());
+  }
 
   let explorerData = { macro: [], notices: [] };
   let insightsData = [];
@@ -681,6 +742,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 
   function updateExplorerVisuals() {
     const metric = document.getElementById("expMetricSelect").value;
+    const meta = METRIC_META[metric] || { label: metric, unit: "", prefix: false, deltaUnit: "", decimals: 2 };
     const yr = Number(document.getElementById("expYearSelect").value);
     const selected = [...document.querySelectorAll(".exp-cb:checked")].map(el => el.value);
     const macro = explorerData.macro || [];
@@ -691,12 +753,15 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       .sort((a, b) => b[metric] - a[metric]);
 
     let meanVal = 0;
+    let stdVal = 0;
     if (yrRows.length) {
       const top = yrRows[0];
       meanVal = yrRows.reduce((s, r) => s + r[metric], 0) / yrRows.length;
-      document.getElementById("kpiTopVal").textContent = `${top.country_code}: ${Number(top[metric]).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+      const variance = yrRows.reduce((s, r) => s + Math.pow(r[metric] - meanVal, 2), 0) / yrRows.length;
+      stdVal = Math.sqrt(variance);
+      document.getElementById("kpiTopVal").textContent = `${top.country_code}: ${fmtMetric(top[metric], meta)}`;
       document.getElementById("kpiTopSub").textContent = `${top.country_name} (${yr})`;
-      document.getElementById("kpiAvgVal").textContent = meanVal.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      document.getElementById("kpiAvgVal").textContent = fmtMetric(meanVal, meta);
       document.getElementById("kpiAvgSub").textContent = `${yrRows.length} countries in ${yr}`;
     } else {
       document.getElementById("kpiTopVal").textContent = "N/A";
@@ -712,7 +777,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       const pct = m15 !== 0 ? (diff / Math.abs(m15)) * 100 : 0;
       const sign = diff >= 0 ? "+" : "";
       document.getElementById("kpiTrendVal").textContent = `${sign}${pct.toFixed(1)}%`;
-      document.getElementById("kpiTrendSub").textContent = `${m15.toFixed(1)} -> ${m24.toFixed(1)}`;
+      document.getElementById("kpiTrendSub").textContent = `${fmtMetric(m15, meta)} -> ${fmtMetric(m24, meta)}`;
     } else {
       document.getElementById("kpiTrendVal").textContent = "N/A";
       document.getElementById("kpiTrendSub").textContent = "Partial 2015-2024 data";
@@ -740,18 +805,40 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
           spanGaps: true
         }))
       },
-      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 750 } }
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 750 },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${fmtMetric(ctx.parsed.y, meta)}`
+            }
+          }
+        },
+        scales: {
+          y: {
+            ticks: { callback: (v) => fmtMetric(v, meta) }
+          }
+        }
+      }
     });
+
+    document.getElementById("deltaSubtitle").textContent =
+      `Deviation from ${yr} mean (${fmtMetric(meanVal, meta)}) · hover bars for outlier notes`;
 
     if (deltaChart) deltaChart.destroy();
     deltaChart = new Chart(document.getElementById("countryDeltaChart"), {
       type: "bar",
       data: {
-        labels: yrRows.map(r => r.country_name),
+        labels: yrRows.map(r => {
+          const z = stdVal > 0 ? Math.abs(r[metric] - meanVal) / stdVal : 0;
+          return z >= 1.1 ? `${r.country_name} *` : r.country_name;
+        }),
         datasets: [{
           label: "Difference vs. Mean",
           data: yrRows.map(r => Number((r[metric] - meanVal).toFixed(2))),
-          backgroundColor: yrRows.map(r => (r[metric] - meanVal) >= 0 ? "rgba(29, 111, 112, 0.82)" : "rgba(217, 119, 6, 0.78)"),
+          backgroundColor: yrRows.map(r => (r[metric] - meanVal) >= 0 ? "rgba(29, 111, 112, 0.85)" : "rgba(217, 119, 6, 0.82)"),
           borderRadius: 6
         }]
       },
@@ -760,9 +847,43 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 750 },
-        plugins: { legend: { display: false } }
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const row = yrRows[ctx.dataIndex];
+                const diff = row[metric] - meanVal;
+                const z = stdVal > 0 ? (diff / stdVal) : 0;
+                const note = Math.abs(z) >= 1.1
+                  ? (diff >= 0 ? " (notably above mean)" : " (notably below mean)")
+                  : "";
+                return `Actual: ${fmtMetric(row[metric], meta)} | Gap: ${fmtDelta(diff, meta)}${note}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { callback: (v) => fmtDelta(v, meta) }
+          }
+        }
       }
     });
+
+    const callout = document.getElementById("deltaCallout");
+    if (yrRows.length >= 2) {
+      const hi = yrRows[0];
+      const lo = yrRows[yrRows.length - 1];
+      const spread = hi[metric] - lo[metric];
+      const outliers = yrRows.filter(r => stdVal > 0 && Math.abs(r[metric] - meanVal) / stdVal >= 1.1);
+      const outlierText = outliers.length
+        ? " Notable gaps (*): " + outliers.map(r => `${r.country_name} (${fmtDelta(r[metric] - meanVal, meta)})`).join(", ") + "."
+        : "";
+      callout.textContent = `* ${yr} spread: ${fmtMetric(spread, meta)} between ${hi.country_name} (${fmtMetric(hi[metric], meta)}) and ${lo.country_name} (${fmtMetric(lo[metric], meta)}).${outlierText}`;
+    } else {
+      callout.textContent = "";
+    }
 
     const catCounts = {};
     (explorerData.notices || []).filter(n => selected.includes(n.country_code)).forEach(n => {
@@ -787,8 +908,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     snapWrap.innerHTML = `<table><thead><tr><th>Country</th><th>Value (${yr})</th><th>vs. Mean</th></tr></thead><tbody>` +
       yrRows.map(r => {
         const diff = r[metric] - meanVal;
-        const sign = diff >= 0 ? "+" : "";
-        return `<tr><td><b>${escapeHtml(r.country_name)}</b> (${escapeHtml(r.country_code)})</td><td>${Number(r[metric]).toLocaleString(undefined, { maximumFractionDigits: 2 })}</td><td>${sign}${diff.toFixed(2)}</td></tr>`;
+        return `<tr><td><b>${escapeHtml(r.country_name)}</b> (${escapeHtml(r.country_code)})</td><td>${escapeHtml(fmtMetric(r[metric], meta))}</td><td>${escapeHtml(fmtDelta(diff, meta))}</td></tr>`;
       }).join("") +
       "</tbody></table>";
   }
@@ -885,13 +1005,14 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     numCols.forEach(c => {
       const opt = document.createElement("option");
       opt.value = c;
-      opt.textContent = c;
+      opt.textContent = prettyColName(c);
       metricSelect.appendChild(opt);
     });
     chartCard.classList.remove("hidden");
 
     const renderNow = () => {
       const metric = metricSelect.value;
+      const prettyMetric = prettyColName(metric);
       const mode = modeSelect.value;
       const labels = rows.map(r => r.year ? `${r[labelCol]} (${r.year})` : String(r[labelCol] ?? ""));
       const palette = ["#1d6f70", "#2b6cb0", "#d97706", "#7c3aed", "#15803d"];
@@ -901,30 +1022,36 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         const vals = rows.map(r => Number(r[metric] || 0));
         const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
         const deltas = vals.map(v => Number((v - mean).toFixed(2)));
-        document.getElementById("vizSubtitle").textContent = `Difference vs. Mean (${mean.toFixed(2)}) for ${metric}`;
+        document.getElementById("vizSubtitle").textContent = `Difference vs. Mean (${mean.toFixed(2)}) for ${prettyMetric}`;
         datasets = [{
-          label: `${metric} (vs. mean)`,
+          label: `${prettyMetric} (vs. mean)`,
           data: deltas,
+          _rawVals: vals,
           backgroundColor: deltas.map(d => d >= 0 ? "rgba(29, 111, 112, 0.85)" : "rgba(217, 119, 6, 0.82)"),
           borderRadius: 6
         }];
       } else if (mode === "grouped") {
         const topCols = numCols.slice(0, 3);
-        document.getElementById("vizSubtitle").textContent = `Normalized (0-100%) multi-metric comparison across ${topCols.join(", ")}`;
+        const prettyList = topCols.map(prettyColName).join(" | ");
+        document.getElementById("vizSubtitle").textContent = `Relative scale (0-100% of peak per metric): ${prettyList} — hover bars for actual values`;
         datasets = topCols.map((col, idx) => {
-          const maxVal = Math.max(...rows.map(r => Math.abs(Number(r[col] || 0))), 1);
+          const rawVals = rows.map(r => Number(r[col] || 0));
+          const maxVal = Math.max(...rawVals.map(v => Math.abs(v)), 1);
           return {
-            label: `${col} (% of max)`,
-            data: rows.map(r => Number(((Number(r[col] || 0) / maxVal) * 100).toFixed(1))),
+            label: prettyColName(col),
+            data: rawVals.map(v => Number(((v / maxVal) * 100).toFixed(1))),
+            _rawVals: rawVals,
             backgroundColor: palette[idx % palette.length],
             borderRadius: 5
           };
         });
       } else {
-        document.getElementById("vizSubtitle").textContent = `Absolute values for ${metric}`;
+        const rawVals = rows.map(r => Number(r[metric] || 0));
+        document.getElementById("vizSubtitle").textContent = `Actual values for ${prettyMetric}`;
         datasets = [{
-          label: metric,
-          data: rows.map(r => Number(r[metric] || 0)),
+          label: prettyMetric,
+          data: rawVals,
+          _rawVals: rawVals,
           backgroundColor: "rgba(29, 111, 112, 0.82)",
           borderRadius: 6
         }];
@@ -938,7 +1065,24 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
           responsive: true,
           maintainAspectRatio: false,
           animation: { duration: 1100, easing: "easeOutQuart" },
-          plugins: { legend: { position: "top" } },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const raw = ctx.dataset._rawVals ? ctx.dataset._rawVals[ctx.dataIndex] : ctx.parsed.y;
+                  if (mode === "grouped") {
+                    return `${ctx.dataset.label}: ${raw.toLocaleString()} (${ctx.parsed.y}% of peak)`;
+                  }
+                  if (mode === "delta") {
+                    const sign = ctx.parsed.y >= 0 ? "+" : "";
+                    return `${ctx.dataset.label}: ${sign}${ctx.parsed.y} (actual: ${raw.toLocaleString()})`;
+                  }
+                  return `${ctx.dataset.label}: ${raw.toLocaleString()}`;
+                }
+              }
+            }
+          },
           scales: { y: { beginAtZero: mode !== "raw" } }
         }
       });
