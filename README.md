@@ -50,4 +50,11 @@ Cross-sector EU benchmarking pipeline combining 7 EU policy sectors — **Demogr
 - **Context and sample inputs:** [`context-data/`](context-data/) (`reference-data/`, `sample-inputs/`, `templates/`)
 - **Sample outputs:** [`sample-outputs/`](sample-outputs/)
 - **Optional demo notes:** [docs/DEMONSTRATION_OPTIONAL.md](docs/DEMONSTRATION_OPTIONAL.md)
-- **Provenance & Open Data AI Reference:** Open Knowledge Foundation (2026), *Available data != Accessible data: 6 steps to a data provenance framework for AI agents* ([TTWW-AI.pdf](https://mcp.okfn.org/TTWW-AI.pdf)) — aligns directly with our `sqlglot`-validated SQL provenance, Data-Trust Score, and `evidence_quote` source tracing.
+
+## Provenance & Open Knowledge Foundation (OKFN) Reference
+
+This project draws directly on **Open Knowledge Foundation (OKFN)**'s 2026 report, *Available data != Accessible data: 6 steps to a data provenance framework for AI agents* ([TTWW-AI.pdf](https://mcp.okfn.org/TTWW-AI.pdf)):
+
+- **Available != Accessible:** Raw EU portals (Eurostat, TED, World Bank) publish open data, but fragmented schemas, CPV codes, and 24 languages block non-technical users. Our pipeline bridges that gap into one harmonised DuckDB model with natural-language Q&A.
+- **Direct Source Provenance:** Rather than letting an LLM answer from memory, every metric is computed via `sqlglot`-validated read-only SQL (`TabularAgent`) and returned alongside the exact SQL query, data origin, and numbered API references.
+- **Record-Level Traceability & Human Oversight:** Every AI-enriched TED procurement classification carries a verbatim `evidence_quote` (`DataExtractor`), a Data-Trust Score (`0.00–1.00`), and a Researcher Review Gate for low-confidence or CPV-mismatched rows.
