@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: opendata-eu-benchmarking
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python solution/dashboard.py --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AITTA_API_KEY
+        sync: false
