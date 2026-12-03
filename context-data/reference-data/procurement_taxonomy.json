@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "description": "Unified 8-category EU public procurement taxonomy mapped from CPV 2-digit divisions.",
+  "categories": [
+    {
+      "id": "healthcare_medical",
+      "name": "Healthcare & Medical",
+      "cpv_divisions": ["33", "85"],
+      "description": "Medical equipments, pharmaceuticals, personal care products, health and social work services."
+    },
+    {
+      "id": "it_digital",
+      "name": "IT & Digital",
+      "cpv_divisions": ["30", "32", "48", "72"],
+      "description": "Office and computing machinery, radio/telecom equipment, software packages, IT services."
+    },
+    {
+      "id": "infrastructure_construction",
+      "name": "Infrastructure & Construction",
+      "cpv_divisions": ["44", "45", "70", "71"],
+      "description": "Construction structures and materials, construction work, real estate, architectural and engineering services."
+    },
+    {
+      "id": "transport_fleet",
+      "name": "Transport & Fleet",
+      "cpv_divisions": ["34", "50", "60", "63"],
+      "description": "Transport equipment, repair and maintenance, transport services, supporting and auxiliary transport services."
+    },
+    {
+      "id": "energy_environment",
+      "name": "Energy & Environment",
+      "cpv_divisions": ["09", "31", "65", "77", "90"],
+      "description": "Petroleum products/fuels/electricity, electrical machinery, public utilities, agricultural/forestry/horticultural services, sewage/refuse/cleaning/environmental services."
+    },
+    {
+      "id": "consulting_professional",
+      "name": "Consulting & Professional Services",
+      "cpv_divisions": ["66", "73", "79", "80"],
+      "description": "Financial and insurance services, R&D and consultancy, business services (law, marketing, consulting), education and training."
+    },
+    {
+      "id": "defense_security",
+      "name": "Defense & Security",
+      "cpv_divisions": ["35", "75"],
+      "description": "Security, fire-fighting, police and defence equipment; administration, defence and social security services."
+    },
+    {
+      "id": "general_admin_supplies",
+      "name": "General Administration & Supplies",
+      "cpv_divisions": ["03", "14", "15", "16", "18", "19", "22", "24", "37", "38", "39", "41", "42", "43", "51", "55", "64", "76", "92", "98"],
+      "description": "Agricultural products, food, clothing, printed matter, furniture, laboratory/optical instruments, industrial machinery, postal/telecom, hospitality, recreation, and other community services."
+    }
+  ]
+}

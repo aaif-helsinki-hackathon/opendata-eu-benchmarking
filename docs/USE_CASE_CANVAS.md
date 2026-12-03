@@ -1,53 +1,49 @@
 # Use-case specification / GenAI Product Canvas
 
-Replace each placeholder with a brief answer for your own project.
-
-Project: [Project name]
+Project: **EU Open Data Intelligence (GAIK Cross-Sector Benchmarking)**
 
 ## Users
 
-<!-- Who will use the solution, and for which business task? -->
-
-[Fill in]
+Policy analysts, public-sector procurement researchers, and national or municipal strategists who need to benchmark EU member states across demographic pressure, public spending, procurement activity, and institutional governance.
 
 ## Current problem
 
-<!-- What is difficult, slow or error-prone in the current way of working? -->
-
-[Fill in]
+Relevant EU open data is scattered across incompatible portals, formats, and identifier standards (for example, Eurostat ISO-2 vs World Bank ISO-3 country codes, and unstructured TED procurement notice texts). Analysts manually download, align, and code notices across spreadsheets, which is slow, hard to audit, and prone to transcription or classification errors.
 
 ## Expected benefit
 
-<!-- What should improve? Name a useful indicator if possible; measured results are not required. -->
-
-[Fill in]
+Single-pipeline cross-sector benchmarking across six EU countries: Finland (`FI`), Sweden (`SE`), Estonia (`EE`), Germany (`DE`), Netherlands (`NL`), and France (`FR`). Key indicators:
+- Reduction in manual data-wrangling and brief-drafting effort (from multi-hour manual joins to one reproducible pipeline run).
+- 100% SQL-backed metric provenance for quantitative comparisons.
+- Auditable AI enrichment with explicit confidence gating and verbatim source quotes.
 
 ## Inputs
 
-<!-- What does the user provide? What reference data or templates are also needed? -->
-
-[Fill in]
+- **Demography:** Eurostat `demo_pjan` population and `demo_pjanind` (65+ population share) for `FI`, `SE`, `EE`, `DE`, `NL`, `FR` (2015-2024).
+- **Financial & Public Procurement:** Eurostat `gov_10a_exp` (COFOG government expenditure) and TED (Tenders Electronic Daily) EU public procurement notices (multilingual titles, CPV codes, notice counts).
+- **Political & Governance:** World Bank Worldwide Governance Indicators (WGI: Government Effectiveness, Rule of Law, Control of Corruption, Political Stability).
+- **Economy, Labour, Wellbeing, Climate & R&D:** Eurostat `nama_10_pc` (GDP/capita), `une_rt_a` (unemployment), `ilc_peps01n` (poverty/social exclusion risk), `nrg_ind_ren` (renewable energy share), and `rd_e_gerdtot` (R&D % of GDP).
+- **Templates & Configuration:** Extraction schema for `DataExtractor`, country/year filters, and brief templates for `FieldsToDocx` / Markdown export.
 
 ## Process
 
-<!-- What are the main steps? Include decisions and human checks where relevant. -->
-
-[Fill in]
+1. **Option 1 - Data Integration:** Fetch, clean, and normalize Eurostat demography, Eurostat COFOG, TED procurement metadata, and World Bank WGI into a unified DuckDB store keyed by ISO-2 country code and year.
+2. **Option 2 - AI Enrichment & Human Review:** Run GAIK `DataExtractor` with `source_tracing` on TED procurement notice texts to extract structured sector tags, contract scope, and verbatim evidence quotes. Route low-confidence mappings to a human-in-the-loop review queue before promoting them to the main analytical table.
+3. **Option 3 - Benchmarking Agent & Brief Export:** Query the unified DuckDB tables through GAIK `TabularAgent` using `sqlglot`-validated read-only SQL, then generate structured executive briefs via `FieldsToDocx` and Markdown.
 
 ## Outputs
 
-<!-- What should the solution produce, in what form, and who uses it? -->
-
-[Fill in]
+- Normalized cross-sector DuckDB database and tabular exports joining demography, COFOG spending, TED procurement, and WGI governance scores.
+- Enriched TED procurement records with `source_tracing` verbatim quotes, confidence scores, and human-review status flags.
+- Grounded benchmarking answers and executive briefs (`.docx` via `FieldsToDocx` and `.md`) for policy analysts and procurement strategists.
 
 ## Adoption
 
-<!-- Who would operate it? Note important tools, access requirements or barriers. -->
-
-[Fill in]
+Operated by data analysts or policy researchers via a Python CLI workflow. Requires Python 3.11+, the `gaik-toolkit` environment (`/mnt/even-more-data/gaik-toolkit/.venv`), DuckDB, `sqlglot`, and an LLM endpoint configured through `get_llm_config` (OpenAI-compatible API or EU-hosted CSC Aitta / LUMI). Main adoption barriers are API credential setup and maintaining human review discipline on flagged low-confidence TED classifications.
 
 ## Risks and mitigations
 
-<!-- Name relevant risks and concrete ways to reduce them. State whether each mitigation is implemented or proposed. -->
-
-[Fill in]
+- **Hallucinated or inaccurate notice classifications (EU AI Act transparency & accuracy):** Mitigated by enabling GAIK `DataExtractor` `source_tracing` (capturing verbatim evidence quotes from each notice) and enforcing a human-in-the-loop review gate for low-confidence mappings. *Status: Implemented in pipeline design.*
+- **Unsafe or mutating SQL generated by the agent:** Mitigated by validating every `TabularAgent` query with `sqlglot` to allow read-only `SELECT` statements only against DuckDB. *Status: Implemented in agent query layer.*
+- **Data privacy and cross-border inference:** Mitigated by using strictly public, non-PII datasets (Eurostat, TED, WGI) and supporting optional EU-hosted inference on CSC Aitta / LUMI via `get_llm_config`. *Status: Implemented (public non-PII data); optional (CSC Aitta / LUMI endpoint).*
+- **Schema drift and silent missing-data distortion:** Mitigated by deterministic Option 1 normalization (explicit ISO-2/ISO-3 mapping and year alignment) and surfacing missing cells explicitly instead of silently imputing values. *Status: Implemented in integration layer.*

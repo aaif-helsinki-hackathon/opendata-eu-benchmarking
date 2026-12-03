@@ -1,0 +1,271 @@
+{
+  "version": "2.0",
+  "class": "dataset",
+  "label": "Population on 1 January by age and sex",
+  "source": "ESTAT",
+  "updated": "2026-11-26T11:00:00+0100",
+  "value": {
+    "0": 81197537,
+    "1": 82175684,
+    "2": 82521653,
+    "3": 82792351,
+    "4": 83019213,
+    "5": 83166711,
+    "6": 83155031,
+    "7": 83237124,
+    "8": 83118501,
+    "9": 83456045,
+    "10": 1313271,
+    "11": 1315944,
+    "12": 1315635,
+    "13": 1319133,
+    "14": 1324820,
+    "15": 1328889,
+    "16": 1330068,
+    "17": 1331796,
+    "18": 1365884,
+    "19": 1374687,
+    "40": 5471753,
+    "41": 5487308,
+    "42": 5503297,
+    "43": 5513130,
+    "44": 5517919,
+    "45": 5525292,
+    "46": 5533793,
+    "47": 5548241,
+    "48": 5563970,
+    "49": 5603851,
+    "20": 66458153,
+    "21": 66638391,
+    "22": 66809816,
+    "23": 67026224,
+    "24": 67290471,
+    "25": 67473651,
+    "26": 67728568,
+    "27": 68091703,
+    "28": 68436003,
+    "29": 68669303,
+    "30": 16900726,
+    "31": 16979120,
+    "32": 17081507,
+    "33": 17181084,
+    "34": 17282163,
+    "35": 17407585,
+    "36": 17475415,
+    "37": 17590672,
+    "38": 17811291,
+    "39": 17942942,
+    "50": 9747355,
+    "51": 9851017,
+    "52": 9995153,
+    "53": 10120242,
+    "54": 10230185,
+    "55": 10327589,
+    "56": 10379295,
+    "57": 10452326,
+    "58": 10521556,
+    "59": 10551707
+  },
+  "status": {
+    "8": "b",
+    "23": "p",
+    "29": "p"
+  },
+  "id": [
+    "freq",
+    "unit",
+    "age",
+    "sex",
+    "geo",
+    "time"
+  ],
+  "size": [
+    1,
+    1,
+    1,
+    1,
+    6,
+    10
+  ],
+  "dimension": {
+    "freq": {
+      "label": "Time frequency",
+      "category": {
+        "index": {
+          "A": 0
+        },
+        "label": {
+          "A": "Annual"
+        }
+      }
+    },
+    "unit": {
+      "label": "Unit of measure",
+      "category": {
+        "index": {
+          "NR": 0
+        },
+        "label": {
+          "NR": "Number"
+        }
+      }
+    },
+    "age": {
+      "label": "Age class",
+      "category": {
+        "index": {
+          "TOTAL": 0
+        },
+        "label": {
+          "TOTAL": "Total"
+        }
+      }
+    },
+    "sex": {
+      "label": "Sex",
+      "category": {
+        "index": {
+          "T": 0
+        },
+        "label": {
+          "T": "Total"
+        }
+      }
+    },
+    "geo": {
+      "label": "Geopolitical entity (reporting)",
+      "category": {
+        "index": {
+          "DE": 0,
+          "EE": 1,
+          "FR": 2,
+          "NL": 3,
+          "FI": 4,
+          "SE": 5
+        },
+        "label": {
+          "DE": "Germany",
+          "EE": "Estonia",
+          "FR": "France",
+          "NL": "Netherlands",
+          "FI": "Finland",
+          "SE": "Sweden"
+        }
+      }
+    },
+    "time": {
+      "label": "Time",
+      "category": {
+        "index": {
+          "2015": 0,
+          "2016": 1,
+          "2017": 2,
+          "2018": 3,
+          "2019": 4,
+          "2020": 5,
+          "2021": 6,
+          "2022": 7,
+          "2023": 8,
+          "2024": 9
+        },
+        "label": {
+          "2015": "2015",
+          "2016": "2016",
+          "2017": "2017",
+          "2018": "2018",
+          "2019": "2019",
+          "2020": "2020",
+          "2021": "2021",
+          "2022": "2022",
+          "2023": "2023",
+          "2024": "2024"
+        }
+      }
+    }
+  },
+  "extension": {
+    "lang": "EN",
+    "id": "DEMO_PJAN",
+    "agencyId": "ESTAT",
+    "version": "1.0",
+    "datastructure": {
+      "id": "DEMO_PJAN",
+      "agencyId": "ESTAT",
+      "version": "75.0"
+    },
+    "annotation": [
+      {
+        "type": "CREATED",
+        "date": "2009-03-27T17:52:43+0100"
+      },
+      {
+        "type": "DISSEMINATION_DOI_XML",
+        "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/DEMO_PJAN\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/DEMO_PJAN</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-19</dct:issued></adms:Identifier></adms:identifier>"
+      },
+      {
+        "type": "DISSEMINATION_OBJECT_TYPE",
+        "title": "DATASET"
+      },
+      {
+        "type": "DISSEMINATION_TIMESTAMP_DATA",
+        "date": "2026-11-26T11:00:00+0100"
+      },
+      {
+        "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+        "date": "2026-11-26T11:00:00+0100"
+      },
+      {
+        "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+        "date": "2026-11-26T11:00:00+0100"
+      },
+      {
+        "type": "ESMS_HTML",
+        "title": "Explanatory texts (metadata)",
+        "href": "https://ec.europa.eu/eurostat/cache/metadata/en/demo_pop_esms.htm"
+      },
+      {
+        "type": "ESMS_SDMX",
+        "title": "Explanatory texts (metadata)",
+        "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/demo_pop_esms.sdmx.zip"
+      },
+      {
+        "type": "OBS_COUNT",
+        "title": "743200"
+      },
+      {
+        "type": "OBS_PERIOD_OVERALL_LATEST",
+        "title": "2025"
+      },
+      {
+        "type": "OBS_PERIOD_OVERALL_OLDEST",
+        "title": "1960"
+      },
+      {
+        "type": "SOURCE_INSTITUTIONS",
+        "text": "Eurostat"
+      },
+      {
+        "type": "UPDATE_DATA",
+        "date": "2026-11-19T23:00:00+0100"
+      },
+      {
+        "type": "UPDATE_STRUCTURE",
+        "date": "2026-11-26T11:00:00+0100"
+      }
+    ],
+    "status": {
+      "label": {
+        "b": "break in time series",
+        "p": "provisional"
+      }
+    },
+    "positions-with-no-data": {
+      "freq": [],
+      "unit": [],
+      "age": [],
+      "sex": [],
+      "geo": [],
+      "time": []
+    }
+  }
+}

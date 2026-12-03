@@ -1,0 +1,1617 @@
+{
+  "pop_65_plus_pct": {
+    "version": "2.0",
+    "class": "dataset",
+    "label": "Population structure indicators at national level",
+    "source": "ESTAT",
+    "updated": "2026-11-26T11:00:00+0100",
+    "value": {
+      "0": 21.0,
+      "1": 21.1,
+      "2": 21.2,
+      "3": 21.4,
+      "4": 21.5,
+      "5": 21.8,
+      "6": 22.0,
+      "7": 22.1,
+      "8": 22.2,
+      "9": 22.4,
+      "10": 18.8,
+      "11": 19.0,
+      "12": 19.3,
+      "13": 19.6,
+      "14": 19.8,
+      "15": 20.0,
+      "16": 20.3,
+      "17": 20.4,
+      "18": 20.2,
+      "19": 20.5,
+      "40": 19.9,
+      "41": 20.5,
+      "42": 20.9,
+      "43": 21.4,
+      "44": 21.8,
+      "45": 22.3,
+      "46": 22.7,
+      "47": 23.1,
+      "48": 23.3,
+      "49": 23.4,
+      "20": 18.4,
+      "21": 18.9,
+      "22": 19.3,
+      "23": 19.7,
+      "24": 20.0,
+      "25": 20.4,
+      "26": 20.6,
+      "27": 20.9,
+      "28": 21.2,
+      "29": 21.5,
+      "30": 17.8,
+      "31": 18.2,
+      "32": 18.5,
+      "33": 18.9,
+      "34": 19.2,
+      "35": 19.5,
+      "36": 19.8,
+      "37": 20.0,
+      "38": 20.2,
+      "39": 20.5,
+      "50": 19.6,
+      "51": 19.8,
+      "52": 19.8,
+      "53": 19.8,
+      "54": 19.9,
+      "55": 20.0,
+      "56": 20.1,
+      "57": 20.3,
+      "58": 20.4,
+      "59": 20.6
+    },
+    "status": {
+      "8": "b",
+      "10": "b",
+      "23": "p",
+      "29": "p"
+    },
+    "id": [
+      "freq",
+      "indic_de",
+      "geo",
+      "time"
+    ],
+    "size": [
+      1,
+      1,
+      6,
+      10
+    ],
+    "dimension": {
+      "freq": {
+        "label": "Time frequency",
+        "category": {
+          "index": {
+            "A": 0
+          },
+          "label": {
+            "A": "Annual"
+          }
+        }
+      },
+      "indic_de": {
+        "label": "Demographic indicator",
+        "category": {
+          "index": {
+            "PC_Y65_MAX": 0
+          },
+          "label": {
+            "PC_Y65_MAX": "Proportion of population aged 65 years and more"
+          }
+        }
+      },
+      "geo": {
+        "label": "Geopolitical entity (reporting)",
+        "category": {
+          "index": {
+            "DE": 0,
+            "EE": 1,
+            "FR": 2,
+            "NL": 3,
+            "FI": 4,
+            "SE": 5
+          },
+          "label": {
+            "DE": "Germany",
+            "EE": "Estonia",
+            "FR": "France",
+            "NL": "Netherlands",
+            "FI": "Finland",
+            "SE": "Sweden"
+          }
+        }
+      },
+      "time": {
+        "label": "Time",
+        "category": {
+          "index": {
+            "2015": 0,
+            "2016": 1,
+            "2017": 2,
+            "2018": 3,
+            "2019": 4,
+            "2020": 5,
+            "2021": 6,
+            "2022": 7,
+            "2023": 8,
+            "2024": 9
+          },
+          "label": {
+            "2015": "2015",
+            "2016": "2016",
+            "2017": "2017",
+            "2018": "2018",
+            "2019": "2019",
+            "2020": "2020",
+            "2021": "2021",
+            "2022": "2022",
+            "2023": "2023",
+            "2024": "2024"
+          }
+        }
+      }
+    },
+    "extension": {
+      "lang": "EN",
+      "id": "DEMO_PJANIND",
+      "agencyId": "ESTAT",
+      "version": "1.0",
+      "datastructure": {
+        "id": "DEMO_PJANIND",
+        "agencyId": "ESTAT",
+        "version": "36.0"
+      },
+      "annotation": [
+        {
+          "type": "CREATED",
+          "date": "2009-03-27T17:52:43+0100"
+        },
+        {
+          "type": "DISSEMINATION_DOI_XML",
+          "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/DEMO_PJANIND\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/DEMO_PJANIND</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-19</dct:issued></adms:Identifier></adms:identifier>"
+        },
+        {
+          "type": "DISSEMINATION_OBJECT_TYPE",
+          "title": "DATASET"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_DATA",
+          "date": "2026-11-26T11:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+          "date": "2026-11-26T11:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+          "date": "2026-11-26T11:00:00+0100"
+        },
+        {
+          "type": "ESMS_HTML",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/cache/metadata/en/demo_pop_esms.htm"
+        },
+        {
+          "type": "ESMS_SDMX",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/demo_pop_esms.sdmx.zip"
+        },
+        {
+          "type": "OBS_COUNT",
+          "title": "120558"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_LATEST",
+          "title": "2025"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_OLDEST",
+          "title": "1960"
+        },
+        {
+          "type": "SOURCE_INSTITUTIONS",
+          "text": "Eurostat"
+        },
+        {
+          "type": "UPDATE_DATA",
+          "date": "2026-11-19T23:00:00+0100"
+        },
+        {
+          "type": "UPDATE_STRUCTURE",
+          "date": "2026-11-26T11:00:00+0100"
+        }
+      ],
+      "status": {
+        "label": {
+          "b": "break in time series",
+          "p": "provisional"
+        }
+      },
+      "positions-with-no-data": {
+        "freq": [],
+        "indic_de": [],
+        "geo": [],
+        "time": []
+      }
+    }
+  },
+  "gdp_per_capita_eur": {
+    "version": "2.0",
+    "class": "dataset",
+    "label": "Gross domestic product (GDP) and main components per capita - annual data",
+    "source": "ESTAT",
+    "updated": "2026-12-02T23:00:00+0100",
+    "value": {
+      "0": 38040,
+      "1": 39150,
+      "2": 40780,
+      "3": 42000,
+      "4": 43280,
+      "5": 42350,
+      "6": 45280,
+      "7": 48600,
+      "8": 51090,
+      "9": 52530,
+      "10": 16000,
+      "11": 16860,
+      "12": 18480,
+      "13": 20040,
+      "14": 21490,
+      "15": 20960,
+      "16": 23650,
+      "17": 27360,
+      "18": 27940,
+      "19": 29010,
+      "40": 38350,
+      "41": 39250,
+      "42": 40790,
+      "43": 42040,
+      "44": 43200,
+      "45": 42740,
+      "46": 44890,
+      "47": 47810,
+      "48": 48900,
+      "49": 49130,
+      "20": 33200,
+      "21": 33530,
+      "22": 34290,
+      "23": 35080,
+      "24": 36090,
+      "25": 34230,
+      "26": 36910,
+      "27": 38870,
+      "28": 41340,
+      "29": 42680,
+      "30": 41270,
+      "31": 42290,
+      "32": 43830,
+      "33": 45690,
+      "34": 47840,
+      "35": 46810,
+      "36": 50850,
+      "37": 56140,
+      "38": 58740,
+      "39": 61980,
+      "50": 46160,
+      "51": 46790,
+      "52": 47210,
+      "53": 45770,
+      "54": 46110,
+      "55": 46180,
+      "56": 51260,
+      "57": 51980,
+      "58": 50490,
+      "59": 53010
+    },
+    "status": {
+      "8": "p",
+      "9": "p",
+      "29": "p",
+      "39": "p"
+    },
+    "id": [
+      "freq",
+      "unit",
+      "na_item",
+      "geo",
+      "time"
+    ],
+    "size": [
+      1,
+      1,
+      1,
+      6,
+      10
+    ],
+    "dimension": {
+      "freq": {
+        "label": "Time frequency",
+        "category": {
+          "index": {
+            "A": 0
+          },
+          "label": {
+            "A": "Annual"
+          }
+        }
+      },
+      "unit": {
+        "label": "Unit of measure",
+        "category": {
+          "index": {
+            "CP_EUR_HAB": 0
+          },
+          "label": {
+            "CP_EUR_HAB": "Current prices, euro per capita"
+          }
+        }
+      },
+      "na_item": {
+        "label": "National accounts indicator (ESA 2010)",
+        "category": {
+          "index": {
+            "B1GQ": 0
+          },
+          "label": {
+            "B1GQ": "Gross domestic product at market prices"
+          }
+        }
+      },
+      "geo": {
+        "label": "Geopolitical entity (reporting)",
+        "category": {
+          "index": {
+            "DE": 0,
+            "EE": 1,
+            "FR": 2,
+            "NL": 3,
+            "FI": 4,
+            "SE": 5
+          },
+          "label": {
+            "DE": "Germany",
+            "EE": "Estonia",
+            "FR": "France",
+            "NL": "Netherlands",
+            "FI": "Finland",
+            "SE": "Sweden"
+          }
+        }
+      },
+      "time": {
+        "label": "Time",
+        "category": {
+          "index": {
+            "2015": 0,
+            "2016": 1,
+            "2017": 2,
+            "2018": 3,
+            "2019": 4,
+            "2020": 5,
+            "2021": 6,
+            "2022": 7,
+            "2023": 8,
+            "2024": 9
+          },
+          "label": {
+            "2015": "2015",
+            "2016": "2016",
+            "2017": "2017",
+            "2018": "2018",
+            "2019": "2019",
+            "2020": "2020",
+            "2021": "2021",
+            "2022": "2022",
+            "2023": "2023",
+            "2024": "2024"
+          }
+        }
+      }
+    },
+    "extension": {
+      "lang": "EN",
+      "id": "NAMA_10_PC",
+      "agencyId": "ESTAT",
+      "version": "1.0",
+      "datastructure": {
+        "id": "NAMA_10_PC",
+        "agencyId": "ESTAT",
+        "version": "137.0"
+      },
+      "annotation": [
+        {
+          "type": "CREATED",
+          "date": "2014-10-29T11:05:59+0100"
+        },
+        {
+          "type": "DISSEMINATION_DOI_XML",
+          "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/NAMA_10_PC\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/NAMA_10_PC</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-19</dct:issued></adms:Identifier></adms:identifier>"
+        },
+        {
+          "type": "DISSEMINATION_OBJECT_TYPE",
+          "title": "DATASET"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_DATA",
+          "date": "2026-12-02T23:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+          "date": "2026-12-02T23:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+          "date": "2026-12-02T23:00:00+0100"
+        },
+        {
+          "type": "ESMS_HTML",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/cache/metadata/en/nama_10_gdp_esms.htm"
+        },
+        {
+          "type": "ESMS_SDMX",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/nama_10_gdp_esms.sdmx.zip"
+        },
+        {
+          "type": "OBS_COUNT",
+          "title": "140541"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_LATEST",
+          "title": "2025"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_OLDEST",
+          "title": "1975"
+        },
+        {
+          "type": "SOURCE_INSTITUTIONS",
+          "text": "Eurostat"
+        },
+        {
+          "type": "UPDATE_DATA",
+          "date": "2026-12-02T23:00:00+0100"
+        },
+        {
+          "type": "UPDATE_STRUCTURE",
+          "date": "2026-10-20T23:00:00+0200"
+        }
+      ],
+      "status": {
+        "label": {
+          "p": "provisional"
+        }
+      },
+      "positions-with-no-data": {
+        "freq": [],
+        "unit": [],
+        "na_item": [],
+        "geo": [],
+        "time": []
+      }
+    }
+  },
+  "unemployment_rate_pct": {
+    "version": "2.0",
+    "class": "dataset",
+    "label": "Unemployment by sex and age - annual data",
+    "source": "ESTAT",
+    "updated": "2026-11-06T23:00:00+0100",
+    "value": {
+      "0": 4.4,
+      "1": 3.9,
+      "2": 3.5,
+      "3": 3.2,
+      "4": 2.9,
+      "5": 3.6,
+      "6": 3.6,
+      "7": 3.1,
+      "8": 3.1,
+      "9": 3.5,
+      "10": 6.4,
+      "11": 6.8,
+      "12": 5.8,
+      "13": 5.4,
+      "14": 4.5,
+      "15": 6.9,
+      "16": 6.2,
+      "17": 5.6,
+      "18": 6.4,
+      "19": 7.6,
+      "40": 9.4,
+      "41": 8.9,
+      "42": 8.7,
+      "43": 7.5,
+      "44": 6.8,
+      "45": 7.7,
+      "46": 7.7,
+      "47": 6.8,
+      "48": 7.2,
+      "49": 8.4,
+      "20": 10.4,
+      "21": 10.1,
+      "22": 9.4,
+      "23": 9.1,
+      "24": 8.5,
+      "25": 8.1,
+      "26": 7.9,
+      "27": 7.3,
+      "28": 7.4,
+      "29": 7.4,
+      "30": 7.9,
+      "31": 7.0,
+      "32": 5.9,
+      "33": 4.9,
+      "34": 4.4,
+      "35": 4.9,
+      "36": 4.2,
+      "37": 3.5,
+      "38": 3.6,
+      "39": 3.7,
+      "50": 7.5,
+      "51": 7.1,
+      "52": 6.8,
+      "53": 6.5,
+      "54": 6.9,
+      "55": 8.5,
+      "56": 8.9,
+      "57": 7.5,
+      "58": 7.7,
+      "59": 8.4
+    },
+    "status": {
+      "5": "b",
+      "26": "d",
+      "27": "d",
+      "28": "d",
+      "29": "d"
+    },
+    "id": [
+      "freq",
+      "age",
+      "unit",
+      "sex",
+      "geo",
+      "time"
+    ],
+    "size": [
+      1,
+      1,
+      1,
+      1,
+      6,
+      10
+    ],
+    "dimension": {
+      "freq": {
+        "label": "Time frequency",
+        "category": {
+          "index": {
+            "A": 0
+          },
+          "label": {
+            "A": "Annual"
+          }
+        }
+      },
+      "age": {
+        "label": "Age class",
+        "category": {
+          "index": {
+            "Y15-74": 0
+          },
+          "label": {
+            "Y15-74": "From 15 to 74 years"
+          }
+        }
+      },
+      "unit": {
+        "label": "Unit of measure",
+        "category": {
+          "index": {
+            "PC_ACT": 0
+          },
+          "label": {
+            "PC_ACT": "Percentage of population in the labour force"
+          }
+        }
+      },
+      "sex": {
+        "label": "Sex",
+        "category": {
+          "index": {
+            "T": 0
+          },
+          "label": {
+            "T": "Total"
+          }
+        }
+      },
+      "geo": {
+        "label": "Geopolitical entity (reporting)",
+        "category": {
+          "index": {
+            "DE": 0,
+            "EE": 1,
+            "FR": 2,
+            "NL": 3,
+            "FI": 4,
+            "SE": 5
+          },
+          "label": {
+            "DE": "Germany",
+            "EE": "Estonia",
+            "FR": "France",
+            "NL": "Netherlands",
+            "FI": "Finland",
+            "SE": "Sweden"
+          }
+        }
+      },
+      "time": {
+        "label": "Time",
+        "category": {
+          "index": {
+            "2015": 0,
+            "2016": 1,
+            "2017": 2,
+            "2018": 3,
+            "2019": 4,
+            "2020": 5,
+            "2021": 6,
+            "2022": 7,
+            "2023": 8,
+            "2024": 9
+          },
+          "label": {
+            "2015": "2015",
+            "2016": "2016",
+            "2017": "2017",
+            "2018": "2018",
+            "2019": "2019",
+            "2020": "2020",
+            "2021": "2021",
+            "2022": "2022",
+            "2023": "2023",
+            "2024": "2024"
+          }
+        }
+      }
+    },
+    "extension": {
+      "lang": "EN",
+      "id": "UNE_RT_A",
+      "agencyId": "ESTAT",
+      "version": "1.0",
+      "datastructure": {
+        "id": "UNE_RT_A",
+        "agencyId": "ESTAT",
+        "version": "50.0"
+      },
+      "annotation": [
+        {
+          "type": "CREATED",
+          "date": "2021-07-14T12:27:40+0200"
+        },
+        {
+          "type": "DISSEMINATION_DOI_XML",
+          "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/UNE_RT_A\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/UNE_RT_A</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-23</dct:issued></adms:Identifier></adms:identifier>"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_LFSQ_20240604.pdf"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_LFSQ_20240604.pdf"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_LFSQ_20240604.pdf",
+          "text": "Information note"
+        },
+        {
+          "type": "DISSEMINATION_OBJECT_TYPE",
+          "title": "DATASET"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_DATA",
+          "date": "2026-11-06T23:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+          "date": "2026-11-13T11:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+          "date": "2026-11-13T11:00:00+0100"
+        },
+        {
+          "type": "ESMS_HTML",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/cache/metadata/en/lfsi_esms.htm"
+        },
+        {
+          "type": "ESMS_SDMX",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/lfsi_esms.sdmx.zip"
+        },
+        {
+          "type": "OBS_COUNT",
+          "title": "38655"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_LATEST",
+          "title": "2025"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_OLDEST",
+          "title": "2003"
+        },
+        {
+          "type": "SOURCE_INSTITUTIONS",
+          "text": "Eurostat"
+        },
+        {
+          "type": "UPDATE_DATA",
+          "date": "2026-11-06T23:00:00+0100"
+        },
+        {
+          "type": "UPDATE_STRUCTURE",
+          "date": "2026-11-06T23:00:00+0100"
+        }
+      ],
+      "status": {
+        "label": {
+          "b": "break in time series",
+          "d": "definition differs (see metadata)"
+        }
+      },
+      "positions-with-no-data": {
+        "freq": [],
+        "age": [],
+        "unit": [],
+        "sex": [],
+        "geo": [],
+        "time": []
+      }
+    }
+  },
+  "poverty_risk_pct": {
+    "version": "2.0",
+    "class": "dataset",
+    "label": "Persons at risk of poverty or social exclusion by age and sex",
+    "source": "ESTAT",
+    "updated": "2026-10-20T23:00:00+0200",
+    "value": {
+      "0": 20.0,
+      "1": 19.8,
+      "2": 18.8,
+      "3": 18.5,
+      "4": 17.3,
+      "5": 20.4,
+      "6": 21.0,
+      "7": 21.1,
+      "8": 21.3,
+      "9": 21.1,
+      "10": 23.6,
+      "11": 23.1,
+      "12": 23.3,
+      "13": 23.6,
+      "14": 23.7,
+      "15": 22.8,
+      "16": 22.2,
+      "17": 25.2,
+      "18": 24.2,
+      "19": 22.2,
+      "40": 16.9,
+      "41": 16.5,
+      "42": 16.0,
+      "43": 16.6,
+      "44": 14.5,
+      "45": 14.9,
+      "46": 14.2,
+      "47": 16.3,
+      "48": 15.8,
+      "49": 16.8,
+      "20": 18.4,
+      "21": 18.7,
+      "22": 17.8,
+      "23": 17.9,
+      "24": 18.8,
+      "25": 19.0,
+      "26": 19.0,
+      "27": 20.7,
+      "28": 20.4,
+      "29": 20.5,
+      "30": 16.4,
+      "31": 16.3,
+      "32": 16.6,
+      "33": 16.5,
+      "34": 16.5,
+      "35": 16.0,
+      "36": 16.6,
+      "37": 16.5,
+      "38": 15.8,
+      "39": 15.4,
+      "50": 18.2,
+      "51": 17.7,
+      "52": 17.2,
+      "53": 17.7,
+      "54": 18.4,
+      "55": 17.7,
+      "56": 17.2,
+      "57": 18.6,
+      "58": 18.4,
+      "59": 17.5
+    },
+    "status": {
+      "5": "b",
+      "44": "b",
+      "47": "b",
+      "25": "b",
+      "27": "b",
+      "31": "b"
+    },
+    "id": [
+      "freq",
+      "unit",
+      "age",
+      "sex",
+      "geo",
+      "time"
+    ],
+    "size": [
+      1,
+      1,
+      1,
+      1,
+      6,
+      10
+    ],
+    "dimension": {
+      "freq": {
+        "label": "Time frequency",
+        "category": {
+          "index": {
+            "A": 0
+          },
+          "label": {
+            "A": "Annual"
+          }
+        }
+      },
+      "unit": {
+        "label": "Unit of measure",
+        "category": {
+          "index": {
+            "PC": 0
+          },
+          "label": {
+            "PC": "Percentage"
+          }
+        }
+      },
+      "age": {
+        "label": "Age class",
+        "category": {
+          "index": {
+            "TOTAL": 0
+          },
+          "label": {
+            "TOTAL": "Total"
+          }
+        }
+      },
+      "sex": {
+        "label": "Sex",
+        "category": {
+          "index": {
+            "T": 0
+          },
+          "label": {
+            "T": "Total"
+          }
+        }
+      },
+      "geo": {
+        "label": "Geopolitical entity (reporting)",
+        "category": {
+          "index": {
+            "DE": 0,
+            "EE": 1,
+            "FR": 2,
+            "NL": 3,
+            "FI": 4,
+            "SE": 5
+          },
+          "label": {
+            "DE": "Germany",
+            "EE": "Estonia",
+            "FR": "France",
+            "NL": "Netherlands",
+            "FI": "Finland",
+            "SE": "Sweden"
+          }
+        }
+      },
+      "time": {
+        "label": "Time",
+        "category": {
+          "index": {
+            "2015": 0,
+            "2016": 1,
+            "2017": 2,
+            "2018": 3,
+            "2019": 4,
+            "2020": 5,
+            "2021": 6,
+            "2022": 7,
+            "2023": 8,
+            "2024": 9
+          },
+          "label": {
+            "2015": "2015",
+            "2016": "2016",
+            "2017": "2017",
+            "2018": "2018",
+            "2019": "2019",
+            "2020": "2020",
+            "2021": "2021",
+            "2022": "2022",
+            "2023": "2023",
+            "2024": "2024"
+          }
+        }
+      }
+    },
+    "extension": {
+      "lang": "EN",
+      "id": "ILC_PEPS01N",
+      "agencyId": "ESTAT",
+      "version": "1.0",
+      "datastructure": {
+        "id": "ILC_PEPS01N",
+        "agencyId": "ESTAT",
+        "version": "83.0"
+      },
+      "annotation": [
+        {
+          "type": "CREATED",
+          "date": "2021-06-24T15:53:49+0200"
+        },
+        {
+          "type": "DISSEMINATION_DOI_XML",
+          "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/ILC_PEPS01N\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/ILC_PEPS01N</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-19</dct:issued></adms:Identifier></adms:identifier>"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "info-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_ILC_20251009.pdf",
+          "text": "Information note"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "info-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_ILC_20251009.pdf"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "info-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_ILC_20251009.pdf"
+        },
+        {
+          "type": "DISSEMINATION_OBJECT_TYPE",
+          "title": "DATASET"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_DATA",
+          "date": "2026-10-20T11:00:00+0200"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+          "date": "2026-10-20T11:00:00+0200"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+          "date": "2026-10-20T11:00:00+0200"
+        },
+        {
+          "type": "ESMS_HTML",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm"
+        },
+        {
+          "type": "ESMS_SDMX",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/ilc_sieusilc.sdmx.zip"
+        },
+        {
+          "type": "OBS_COUNT",
+          "title": "90372"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_LATEST",
+          "title": "2025"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_OLDEST",
+          "title": "2015"
+        },
+        {
+          "type": "SOURCE_INSTITUTIONS",
+          "text": "Eurostat"
+        },
+        {
+          "type": "UPDATE_DATA",
+          "date": "2026-10-20T23:00:00+0200"
+        },
+        {
+          "type": "UPDATE_STRUCTURE",
+          "date": "2026-04-30T11:00:00+0200"
+        }
+      ],
+      "status": {
+        "label": {
+          "b": "break in time series"
+        }
+      },
+      "positions-with-no-data": {
+        "freq": [],
+        "unit": [],
+        "age": [],
+        "sex": [],
+        "geo": [],
+        "time": []
+      }
+    }
+  },
+  "renewable_energy_pct": {
+    "version": "2.0",
+    "class": "dataset",
+    "label": "Renewable energy share",
+    "source": "ESTAT",
+    "updated": "2026-12-02T11:00:00+0100",
+    "value": {
+      "0": 14.901,
+      "1": 14.885,
+      "2": 15.472,
+      "3": 16.66,
+      "4": 17.266,
+      "5": 19.09,
+      "6": 19.302,
+      "7": 20.829,
+      "8": 21.512,
+      "9": 22.474,
+      "10": 28.987,
+      "11": 29.232,
+      "12": 29.538,
+      "13": 29.97,
+      "14": 31.73,
+      "15": 30.069,
+      "16": 37.342,
+      "17": 38.542,
+      "18": 40.95,
+      "19": 42.232,
+      "40": 39.23,
+      "41": 38.943,
+      "42": 40.857,
+      "43": 41.185,
+      "44": 42.807,
+      "45": 43.939,
+      "46": 42.819,
+      "47": 47.74,
+      "48": 50.784,
+      "49": 52.124,
+      "20": 14.803,
+      "21": 15.451,
+      "22": 15.847,
+      "23": 16.384,
+      "24": 17.174,
+      "25": 19.109,
+      "26": 19.391,
+      "27": 20.33,
+      "28": 22.462,
+      "29": 23.229,
+      "30": 5.714,
+      "31": 5.846,
+      "32": 6.507,
+      "33": 7.394,
+      "34": 8.886,
+      "35": 13.999,
+      "36": 13.117,
+      "37": 15.291,
+      "38": 17.588,
+      "39": 20.18,
+      "50": 52.22,
+      "51": 52.597,
+      "52": 53.39,
+      "53": 53.916,
+      "54": 55.785,
+      "55": 60.124,
+      "56": 62.527,
+      "57": 66.287,
+      "58": 66.393,
+      "59": 62.846
+    },
+    "id": [
+      "freq",
+      "nrg_bal",
+      "unit",
+      "geo",
+      "time"
+    ],
+    "size": [
+      1,
+      1,
+      1,
+      6,
+      10
+    ],
+    "dimension": {
+      "freq": {
+        "label": "Time frequency",
+        "category": {
+          "index": {
+            "A": 0
+          },
+          "label": {
+            "A": "Annual"
+          }
+        }
+      },
+      "nrg_bal": {
+        "label": "Energy balance",
+        "category": {
+          "index": {
+            "REN": 0
+          },
+          "label": {
+            "REN": "Renewable energy - overall"
+          }
+        }
+      },
+      "unit": {
+        "label": "Unit of measure",
+        "category": {
+          "index": {
+            "PC": 0
+          },
+          "label": {
+            "PC": "Percentage"
+          }
+        }
+      },
+      "geo": {
+        "label": "Geopolitical entity (reporting)",
+        "category": {
+          "index": {
+            "DE": 0,
+            "EE": 1,
+            "FR": 2,
+            "NL": 3,
+            "FI": 4,
+            "SE": 5
+          },
+          "label": {
+            "DE": "Germany",
+            "EE": "Estonia",
+            "FR": "France",
+            "NL": "Netherlands",
+            "FI": "Finland",
+            "SE": "Sweden"
+          }
+        }
+      },
+      "time": {
+        "label": "Time",
+        "category": {
+          "index": {
+            "2015": 0,
+            "2016": 1,
+            "2017": 2,
+            "2018": 3,
+            "2019": 4,
+            "2020": 5,
+            "2021": 6,
+            "2022": 7,
+            "2023": 8,
+            "2024": 9
+          },
+          "label": {
+            "2015": "2015",
+            "2016": "2016",
+            "2017": "2017",
+            "2018": "2018",
+            "2019": "2019",
+            "2020": "2020",
+            "2021": "2021",
+            "2022": "2022",
+            "2023": "2023",
+            "2024": "2024"
+          }
+        }
+      }
+    },
+    "extension": {
+      "lang": "EN",
+      "description": "<p>Share of energy from renewable sources in gross final consumption, monitored under the Renewable Energy Directives (RED I and RED II) and the SHARES methodology, covering overall use and sectoral contributions in transport, electricity, heating and cooling.</p>",
+      "id": "NRG_IND_REN",
+      "agencyId": "ESTAT",
+      "version": "1.0",
+      "datastructure": {
+        "id": "NRG_IND_REN",
+        "agencyId": "ESTAT",
+        "version": "60.0"
+      },
+      "annotation": [
+        {
+          "type": "CREATED",
+          "date": "2019-02-07T16:18:53+0100"
+        },
+        {
+          "type": "DISSEMINATION_DOI_XML",
+          "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/NRG_IND_REN\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/NRG_IND_REN</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-23</dct:issued></adms:Identifier></adms:identifier>"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_NRG_20260917.pdf"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_NRG_20260917.pdf"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/databrowser-backend/api/public/explanatory-notes/get/Info_note_NRG_20260917.pdf",
+          "text": "Information note"
+        },
+        {
+          "type": "DISSEMINATION_OBJECT_TYPE",
+          "title": "DATASET"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_DATA",
+          "date": "2026-12-02T11:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+          "date": "2026-12-02T11:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+          "date": "2026-12-02T11:00:00+0100"
+        },
+        {
+          "type": "ESMS_HTML",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/cache/metadata/en/nrg_ren_esmsip2.htm"
+        },
+        {
+          "type": "ESMS_SDMX",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/nrg_ren_esmsip2.sdmx.zip"
+        },
+        {
+          "type": "OBS_COUNT",
+          "title": "3179"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_LATEST",
+          "title": "2025"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_OLDEST",
+          "title": "2004"
+        },
+        {
+          "type": "SOURCE_INSTITUTIONS",
+          "text": "Eurostat"
+        },
+        {
+          "type": "UPDATE_DATA",
+          "date": "2026-12-02T11:00:00+0100"
+        },
+        {
+          "type": "UPDATE_STRUCTURE",
+          "date": "2026-07-13T11:00:00+0200"
+        }
+      ],
+      "positions-with-no-data": {
+        "freq": [],
+        "nrg_bal": [],
+        "unit": [],
+        "geo": [],
+        "time": []
+      }
+    }
+  },
+  "rd_exp_pct_gdp": {
+    "version": "2.0",
+    "class": "dataset",
+    "label": "GERD by sector of performance",
+    "source": "ESTAT",
+    "updated": "2026-11-03T23:00:00+0100",
+    "value": {
+      "0": 2.87,
+      "1": 2.88,
+      "2": 2.98,
+      "3": 3.03,
+      "4": 3.09,
+      "5": 3.06,
+      "6": 3.05,
+      "7": 3.03,
+      "8": 3.1,
+      "9": 3.12,
+      "10": 1.44,
+      "11": 1.22,
+      "12": 1.25,
+      "13": 1.38,
+      "14": 1.59,
+      "15": 1.73,
+      "16": 1.75,
+      "17": 1.76,
+      "18": 1.84,
+      "19": 1.98,
+      "40": 2.89,
+      "41": 2.75,
+      "42": 2.75,
+      "43": 2.78,
+      "44": 2.82,
+      "45": 2.93,
+      "46": 3.01,
+      "47": 2.98,
+      "48": 3.09,
+      "49": 3.22,
+      "20": 2.22,
+      "21": 2.22,
+      "22": 2.2,
+      "23": 2.2,
+      "24": 2.2,
+      "25": 2.27,
+      "26": 2.21,
+      "27": 2.22,
+      "28": 2.17,
+      "29": 2.18,
+      "30": 2.12,
+      "31": 2.12,
+      "32": 2.14,
+      "33": 2.1,
+      "34": 2.14,
+      "35": 2.27,
+      "36": 2.22,
+      "37": 2.18,
+      "38": 2.3,
+      "39": 2.37,
+      "50": 3.24,
+      "51": 3.26,
+      "52": 3.4,
+      "53": 3.36,
+      "54": 3.41,
+      "55": 3.51,
+      "56": 3.45,
+      "57": 3.5,
+      "58": 3.64,
+      "59": 3.53
+    },
+    "status": {
+      "37": "b",
+      "51": "e"
+    },
+    "id": [
+      "freq",
+      "sectperf",
+      "unit",
+      "geo",
+      "time"
+    ],
+    "size": [
+      1,
+      1,
+      1,
+      6,
+      10
+    ],
+    "dimension": {
+      "freq": {
+        "label": "Time frequency",
+        "category": {
+          "index": {
+            "A": 0
+          },
+          "label": {
+            "A": "Annual"
+          }
+        }
+      },
+      "sectperf": {
+        "label": "Sector of performance",
+        "category": {
+          "index": {
+            "TOTAL": 0
+          },
+          "label": {
+            "TOTAL": "All sectors"
+          }
+        }
+      },
+      "unit": {
+        "label": "Unit of measure",
+        "category": {
+          "index": {
+            "PC_GDP": 0
+          },
+          "label": {
+            "PC_GDP": "Percentage of gross domestic product (GDP)"
+          }
+        }
+      },
+      "geo": {
+        "label": "Geopolitical entity (reporting)",
+        "category": {
+          "index": {
+            "DE": 0,
+            "EE": 1,
+            "FR": 2,
+            "NL": 3,
+            "FI": 4,
+            "SE": 5
+          },
+          "label": {
+            "DE": "Germany",
+            "EE": "Estonia",
+            "FR": "France",
+            "NL": "Netherlands",
+            "FI": "Finland",
+            "SE": "Sweden"
+          }
+        }
+      },
+      "time": {
+        "label": "Time",
+        "category": {
+          "index": {
+            "2015": 0,
+            "2016": 1,
+            "2017": 2,
+            "2018": 3,
+            "2019": 4,
+            "2020": 5,
+            "2021": 6,
+            "2022": 7,
+            "2023": 8,
+            "2024": 9
+          },
+          "label": {
+            "2015": "2015",
+            "2016": "2016",
+            "2017": "2017",
+            "2018": "2018",
+            "2019": "2019",
+            "2020": "2020",
+            "2021": "2021",
+            "2022": "2022",
+            "2023": "2023",
+            "2024": "2024"
+          }
+        }
+      }
+    },
+    "extension": {
+      "lang": "EN",
+      "description": "<p><span style=\"background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);\">Gross domestic expenditure on research and development (GERD) measures intramural R&D spending carried out within the economy, covering current costs and capital investment. Data follow the Frascati Manual 2015 concepts and are broken down by institutional sector of performance (business enterprise, government, higher education, private non-profit and total), with amounts expressed in monetary units, purchasing power standards and as a percentage of Gross Domestic Product (GDP).</span></p>",
+      "id": "RD_E_GERDTOT",
+      "agencyId": "ESTAT",
+      "version": "1.0",
+      "datastructure": {
+        "id": "RD_E_GERDTOT",
+        "agencyId": "ESTAT",
+        "version": "41.1"
+      },
+      "annotation": [
+        {
+          "type": "CREATED",
+          "date": "2021-03-10T17:39:05+0100"
+        },
+        {
+          "type": "DISSEMINATION_DOI_XML",
+          "title": "<adms:identifier xmlns:adms=\"http://www.w3.org/ns/adms#\" xmlns:skos=\"http://www.w3.org/2004/02/skos/core.html\" xmlns:dct=\"http://purl.org/dc/terms/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><adms:Identifier rdf:about=\"https://doi.org/10.2908/RD_E_GERDTOT\"><skos:notation rdf:datatype=\"http://purl.org/spar/datacite/doi\">10.2908/RD_E_GERDTOT</skos:notation><dct:creator rdf:resource=\"http://publications.europa.eu/resource/authority/corporate-body/ESTAT\"/><dct:issued rdf:datatype=\"http://www.w3.org/2001/XMLSchema#date\">2023-01-19</dct:issued></adms:Identifier></adms:identifier>"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/documents/10186/6246844/RD-GBA-Information-note.pdf/55d1d61c-519f-f95d-db45-36f9f00351fc"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/documents/10186/6246844/RD-GBA-Information-note.pdf/55d1d61c-519f-f95d-db45-36f9f00351fc"
+        },
+        {
+          "type": "DISSEMINATION_EXPLANATORY_LINK",
+          "title": "text-category",
+          "href": "https://ec.europa.eu/eurostat/documents/10186/6246844/RD-GBA-Information-note.pdf/55d1d61c-519f-f95d-db45-36f9f00351fc",
+          "text": "Information note"
+        },
+        {
+          "type": "DISSEMINATION_OBJECT_TYPE",
+          "title": "DATASET"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_DATA",
+          "date": "2026-11-03T23:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_GLOBAL",
+          "date": "2026-11-13T11:00:00+0100"
+        },
+        {
+          "type": "DISSEMINATION_TIMESTAMP_PLANNED",
+          "date": "2026-11-13T11:00:00+0100"
+        },
+        {
+          "type": "ESMS_HTML",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/cache/metadata/en/rd_esms.htm"
+        },
+        {
+          "type": "ESMS_SDMX",
+          "title": "Explanatory texts (metadata)",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/files?file=metadata/rd_esms.sdmx.zip"
+        },
+        {
+          "type": "OBS_COUNT",
+          "title": "43601"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_LATEST",
+          "title": "2025"
+        },
+        {
+          "type": "OBS_PERIOD_OVERALL_OLDEST",
+          "title": "1980"
+        },
+        {
+          "type": "SOURCE_INSTITUTIONS",
+          "text": "Eurostat; Organisation for Economic Cooperation and Development (OECD)"
+        },
+        {
+          "type": "UPDATE_DATA",
+          "date": "2026-11-03T23:00:00+0100"
+        },
+        {
+          "type": "UPDATE_STRUCTURE",
+          "date": "2026-11-03T11:00:00+0100"
+        }
+      ],
+      "status": {
+        "label": {
+          "b": "break in time series",
+          "e": "estimated"
+        }
+      },
+      "positions-with-no-data": {
+        "freq": [],
+        "sectperf": [],
+        "unit": [],
+        "geo": [],
+        "time": []
+      }
+    }
+  }
+}
