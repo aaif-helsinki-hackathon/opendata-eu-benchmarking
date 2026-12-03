@@ -44,6 +44,11 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    align-self: start;
   }
   .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 4px; }
   .subbrand { font-size: 11px; color: #aab8cf; margin-bottom: 24px; }
@@ -273,13 +278,16 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 
   .viz-header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
-  .viz-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .viz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
 
   .tabs { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 8px; flex-wrap: wrap; }
   .tab-btn {
@@ -1021,8 +1029,11 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     }
 
     const labelCol = columns.find(c => ["country_name", "country_code", "region_group", "unified_category"].includes(c))
-      || columns.find(c => !numCols.includes(c))
-      || columns[0];
+      || columns.find(c => !numCols.includes(c));
+
+    if (rows.length === 1 && numCols.length >= 2 && modeSelect.value === "delta") {
+      modeSelect.value = "grouped";
+    }
 
     metricSelect.innerHTML = "";
     numCols.forEach(c => {
@@ -1037,7 +1048,10 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       const metric = metricSelect.value;
       const prettyMetric = prettyColName(metric);
       const mode = modeSelect.value;
-      const labels = rows.map(r => r.year ? `${r[labelCol]} (${r.year})` : String(r[labelCol] ?? ""));
+      const labels = rows.map((r, i) => {
+        if (!labelCol) return rows.length === 1 ? "Comparison" : `Row ${i + 1}`;
+        return r.year ? `${r[labelCol]} (${r.year})` : String(r[labelCol] ?? "");
+      });
       const palette = ["#1d6f70", "#2b6cb0", "#d97706", "#7c3aed", "#15803d"];
       let datasets = [];
 
@@ -1254,6 +1268,16 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     } finally {
       btn.disabled = false;
     }
+  });
+
+  document.querySelectorAll("aside .nav a").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.querySelectorAll("aside .nav a").forEach(a => a.classList.remove("active"));
+      link.classList.add("active");
+      const target = document.querySelector(link.getAttribute("href"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 
   initDashboard();
